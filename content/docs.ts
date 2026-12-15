@@ -2,8 +2,6 @@
 export type Rich = (string | { code: string } | { href: string; text: string })[];
 export type NavLink = { href: string; label: string };
 
-const T = "https://tenvor.io";
-
 export const docsHead = {
   kicker: "For developers",
   title: "Documentation",
@@ -45,7 +43,7 @@ export const start = {
   intro: "Five steps from nothing to a reply. The first request guide walks through each one.",
   steps: [
     { title: "Sign up", body: ["No card is needed, and a new account starts with $0.25 of free credit."] },
-    { title: "Create an API key", body: ["In the ", { href: `${T}/console`, text: "Console" }, ", on the API keys page. The key is shown once."] },
+    { title: "Create an API key", body: ["In the ", { href: "https://app.tenvor.io/console?view=keys", text: "Console" }, ", on the API keys page. The key is shown once."] },
     { title: "Set your key and change the base URL", body: ["Keep your OpenAI SDK. Point it at ", { code: "https://orchestrator.tenvor.io/v1" }, " and read the key from ", { code: "TENVOR_API_KEY" }, "."] },
     { title: "Send one request", body: ["Python, Node and curl samples are in ", { href: "/docs/quickstart#send", text: "the guide" }, "."] },
     { title: "Read the response and its receipt", body: ["Every request that completes has an itemised receipt: tokens in, tokens out and the charge."] },

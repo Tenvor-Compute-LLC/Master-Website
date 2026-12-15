@@ -109,6 +109,6 @@ export const alpha = [
 
 export const steps = [
   { name: "Sign up", text: "New accounts start with $0.25 of free credit. No card needed." },
-  { name: "Create an API key", text: "In the <a href=\"https://app.tenvor.io\" target=\"_blank\" rel=\"noopener\">Console</a>. Keys look like <code>sk-dc-…</code>" },
+  { name: "Create an API key", text: "In the <a href=\"https://app.tenvor.io/console?view=keys\" target=\"_blank\" rel=\"noopener\">Console</a>. Keys look like <code>sk-dc-…</code>" },
   { name: "Change your base URL", text: "Keep your SDK. The model id is <code>chat-35b-moe</code>" },
 ];
