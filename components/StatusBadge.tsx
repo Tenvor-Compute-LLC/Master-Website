@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { Status } from "@/lib/uptime";
+import { getStatus } from "@/lib/uptime";
 import { overall } from "./LiveStatus";
 
 /** Hero badge: overall state of the monitors on status.tenvor.io. Never green unless a fresh check says so. */
@@ -8,10 +8,9 @@ export default function StatusBadge() {
   const [[label, tone], set] = useState(["Service status", "pend"]);
 
   useEffect(() => {
-    const unknown = () => set(["Live status unavailable.", "pend"]);
     const tick = () => {
       if (document.visibilityState !== "visible") return;
-      fetch("/api/status").then(r => r.json()).then((s: Status) => (s.state === "ok" ? set(overall(s.groups.flatMap(g => g.monitors))) : unknown())).catch(unknown);
+      getStatus().then(s => set(s.state === "ok" ? overall(s.groups.flatMap(g => g.monitors)) : ["Live status unavailable.", "pend"]));
     };
     tick();
     const id = window.setInterval(tick, 60_000);
