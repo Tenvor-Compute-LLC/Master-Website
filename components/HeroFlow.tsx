@@ -68,9 +68,9 @@ export default function HeroFlow() {
       <svg className="flow__wires" aria-hidden="true" ref={wires}></svg>
       <div className="flow__grid">
         <div className="flow__col">
-          {node("in", 0, <path d="m8 8-4 4 4 4M16 8l4 4-4 4" />, "API request", "/v1/chat · OpenAI API")}
-          {node("in", 1, <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></>, "SDK job", "Python · chat-35b-moe")}
-          {node("in", 2, <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01" /></>, "Web console", "Chat · Qwen 3.6 35B")}
+          {node("in", 0, <path d="m8 8-4 4 4 4M16 8l4 4-4 4" />, "API request", "/v1/chat/completions")}
+          {node("in", 1, <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></>, "SDK job", "Python · tenvor-fast")}
+          {node("in", 2, <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01" /></>, "Web console", "Chat · Tenvor Fast")}
         </div>
         <div className="agent">
           <div className="agent__top"><span className="agent__ico"><img src="/img/logo-t.svg" alt="" /></span><b>Tenvor Orchestrator</b><span className="mono live"><i className="dot"></i>Running</span></div>

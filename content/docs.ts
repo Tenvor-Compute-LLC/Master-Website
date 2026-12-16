@@ -61,7 +61,7 @@ export const glance: { k: string; v: Rich }[] = [
   { k: "Models you can use", v: [{ code: "GET /v1/models" }] },
   { k: "Key", v: ["Starts with ", { code: "sk-dc-" }, ". Created in the Console."] },
   { k: "Variable in our samples", v: [{ code: "TENVOR_API_KEY" }] },
-  { k: "Model", v: [{ code: "chat-35b-moe" }] },
+  { k: "Model", v: [{ code: "tenvor-fast" }] },
 ];
 export const glanceNote: Rich = ["The live prices and the model's limits are on ", { href: "/pricing", text: "Pricing" }, " and ", { href: "/models", text: "Models" }, ". These pages do not repeat them."];
 

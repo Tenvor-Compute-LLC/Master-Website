@@ -9,7 +9,7 @@ export const hero = {
 /** The sample conversation the source shows as a picture (described in its caption). */
 export const sample = {
   ask: "Explain a graphics card to a ten-year-old.",
-  model: "Tenvor-35B",
+  model: "Tenvor Fast",
   reply: "A graphics card is the part of a computer that draws the picture. It does lots of small sums at the same time. An AI needs the same kind of sums, so a PC with a good graphics card can run one.",
   receipt: [["charge", "$0.000134"], ["prompt", "1,224 tokens"], ["completion", "52 tokens"]],
   note: "You pay per token (roughly, pieces of words): about 7,400 replies like this for $1.",
@@ -40,8 +40,8 @@ export const limits = {
 };
 
 export const model = {
-  title: "Tenvor-35B, routed to the best machine.",
-  text: "Tenvor-35B is Qwen 3.6 35B, an open model (one anyone can download). A node is a GPU machine on the network, tested and enrolled before it gets work.",
+  title: "Tenvor Fast, routed to the best machine.",
+  text: "Tenvor Fast is the model behind Chat & Work. A node is a GPU machine on the network, tested and enrolled before it gets work.",
   data: "Requests are not yet encrypted on the node that runs them, so keep sensitive material out during the alpha.",
 };
 

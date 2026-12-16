@@ -39,7 +39,7 @@ export function checkoutPage(id: PlanId): SitePage {
 <li>Your billing month is split into four equal parts. Each one starts with a fresh ${p.week}, and you can see exactly when the next one starts, in your own time zone.</li>
 <li>When a week ends, half of what you did not use is added to your account as rollover credit. Rollover credit expires 90 days after it is added and has no cash value.</li>
 <li>Your allowance covers every API key on your account, so it works in any app or coding agent that takes an OpenAI-compatible API, and in Work. Usage takes the week's allowance first, then rollover credit, then credit you have bought.</li>
-<li>${p.name} includes ${p.msgs} chat messages a week with Tenvor-35B in Chat &amp; Work, and they do not use your allowance. After those, chat uses the allowance, like everything else.</li>
+<li>${p.name} includes ${p.msgs} chat messages a week with Tenvor Fast in Chat &amp; Work, and they do not use your allowance. After those, chat uses the allowance, like everything else.</li>
 </ul>
 <dl>
 <div><dt>Renews</dt><dd>every month, on the day you start<span>until you cancel</span></dd></div>

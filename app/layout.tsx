@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title,
   description,
   applicationName: "Tenvor",
-  keywords: ["open models", "OpenAI-compatible API", "LLM API", "GPU cloud", "distributed GPUs", "decentralized inference", "Qwen API", "AI inference", "cheap LLM API", "run a GPU node"],
+  keywords: ["open models", "OpenAI-compatible API", "LLM API", "GPU cloud", "distributed GPUs", "decentralized inference", "Tenvor Fast", "AI inference", "cheap LLM API", "run a GPU node"],
   alternates: { canonical: "/" },
   openGraph: { title, description, url: "/", siteName: "Tenvor", type: "website", locale: "en_US", images: "/img/og-image.jpg" },
   twitter: { card: "summary_large_image", title, description, images: "/img/og-image.jpg" },
