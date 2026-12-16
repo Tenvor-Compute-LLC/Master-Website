@@ -10,7 +10,7 @@ export const faqs: Faq[] = [
   { q: "What happens if a machine drops out?", a: "If a node fails before any output, Tenvor may retry once on another free node. If it fails mid-stream, it is not retried. Either way you pay nothing. In the alpha there is no uptime SLA.", href: "/docs/models-and-limits" },
   { q: "Can I run a node on my own GPU?", a: "Yes, by invitation. You need an NVIDIA card with 10 GB+ of video memory on Windows 11 or Linux. The app tests your PC first, and you can pause it any time. Payouts are not open yet.", href: "/operators" },
   { q: "How is my data handled?", a: "These protections are applied by the worker software on the operator's machine, and no third party has audited or penetration-tested the service yet. Do not submit secrets or sensitive, regulated, or highly confidential personal data.", href: "/trust" },
-  { q: "Do I need a plan?", a: "No. Without a plan you pay for what you use, from prepaid credit. New accounts start with $5 of free credit, valid for 14 days.", href: "/docs/billing" },
+  { q: "Do I need a plan?", a: "No. Without a plan you pay for what you use, from prepaid credit. New accounts get $5 of free credit once, at sign-up. What is left expires after 14 days. Deleting an account and signing up again with the same email does not give it again.", href: "/docs/billing" },
   { q: "Can I cancel?", a: "Yes, at any time, from the console or by writing to billing@tenvor.io. Cancellation takes effect at the end of the paid month, and you keep the plan until then.", href: "/legal/service-credits" },
   { q: "Is there a money-back guarantee?", a: "Not satisfied? Ask for the unused part of this month's plan back. It is an alpha guarantee, and each account can use it once.", href: "/legal/service-credits" },
 ];

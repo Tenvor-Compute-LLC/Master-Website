@@ -1,6 +1,6 @@
 # Tenvor
 
-> Tenvor is an open-model cloud: one OpenAI-compatible API for open models, served by GPUs in PCs around the world. Each request runs in a sealed container (no network, rootless, read-only model files). Pay per token; every new account gets $5 of free credit, valid for 14 days, no card needed. Operated by Tenvor Compute LLC.
+> Tenvor is an open-model cloud: one OpenAI-compatible API for open models, served by GPUs in PCs around the world. Each request runs in a sealed container (no network, rootless, read-only model files). Pay per token; every new account gets $5 of free credit, valid for 14 days, no card needed (once per email address). Operated by Tenvor Compute LLC.
 
 - API: OpenAI-compatible. Change only the base URL and the key; the OpenAI SDKs, curl, JetBrains AI Assistant, OpenCode and Pi work.
 - Main model: Tenvor Fast (`tenvor-fast`), 64K context, tool calls, reasoning and streaming. Also listed: Tenvor Cyber, and decision, embedding, reranking, safety and speech models.

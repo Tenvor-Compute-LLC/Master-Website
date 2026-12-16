@@ -14,7 +14,7 @@ that is not sensitive. Requests are never logged or kept.
 ## First request
 
 1. Sign up on https://tenvor.io. No card is needed, and a new account starts
-   with $5 of free credit, valid for 14 days.
+   with $5 of free credit, valid for 14 days. It is given once per email address.
 2. In the Console (https://app.tenvor.io/console?view=keys), open API keys and create a key.
    It starts with `sk-dc-`. It is shown once, and Tenvor cannot show it again.
    Tenvor may ask you to verify it is you again first.
