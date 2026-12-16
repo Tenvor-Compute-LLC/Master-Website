@@ -50,9 +50,9 @@ export const code: { id: string; label: string; file: string; lines: string[] }[
 
 /** The receipt for the sample response: [line, tokens, rate, dollars]. */
 export const receipt = [
-  ["input", "1,180 tokens", "at $0.126 per million", "$0.000149"],
-  ["output", "20 tokens", "at $0.81 per million", "$0.000016"],
-  ["charged", "", "", "$0.000165"],
+  ["input", "1,180 tokens", "at $0.06 per million", "$0.000071"],
+  ["output", "20 tokens", "at $0.36 per million", "$0.000007"],
+  ["charged", "", "minimum", "$0.000134"],
 ];
 
 export const response = {
@@ -71,14 +71,14 @@ export const response = {
     "    \"completion_tokens\": 20,",
     "    \"total_tokens\": 1200",
     "  },",
-    "  \"billing\": { \"charged_micro_usd\": 165, … }",
+    "  \"billing\": { \"charged_micro_usd\": 134, … }",
     "}",
   ],
 };
 
 export const price = {
-  rows: [["$0.126", "per million tokens in"], ["$0.81", "per million tokens out"], ["65,536", "tokens in the context window"]],
-  text: "You pay per token (roughly, pieces of words): about 6,000 replies like the sample for $1.",
+  rows: [["$0.06", "per million tokens in"], ["$0.36", "per million tokens out"], ["65,536", "tokens in the context window"]],
+  text: "You pay per token (roughly, pieces of words): about 7,400 replies like the sample for $1.",
   plans: "Monthly plans and card payments are not open yet.",
 };
 

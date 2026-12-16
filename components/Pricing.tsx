@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type KeyboardEvent } from "react";
-import { charging, compare, contactHref, example, pricingTabs, rates } from "@/content/pricing";
+import { charging, compare, contactHref, example, pricingTabs, specialist, tiered } from "@/content/pricing";
 import "@/app/styles/anim-docs.css";
 import Head from "./Head";
 import PriceReceipt from "./PriceReceipt";
@@ -58,10 +58,19 @@ export default function Pricing() {
           </details>
         ) : (
           <div className="pmore pmore--open">
-            <div className="d-tbl"><table>
-              <caption>Price per 1M tokens</caption>
-              <thead><tr><th>Model</th><th>Context</th><th>Input</th><th>Cached input</th><th>Output</th></tr></thead>
-              <tbody><tr><th scope="row">{rates.model} <code>{rates.id}</code></th><td>{rates.context}</td><td>{rates.input}</td><td>{rates.cached}</td><td>{rates.output}</td></tr></tbody>
+            <h3>Only pay for what you use.</h3>
+            <p className="pmore__note">Prices per 1 million tokens, unless noted.</p>
+            <div className="rates">{tiered.map(m => (
+              <div className="d-tbl d-tbl--fit" key={m.id}><table>
+                <caption>{m.name} <code>{m.id}</code></caption>
+                <thead><tr><th>Speed</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>{m.rows.map(([k, i, o]) => <tr key={k}><th scope="row">{k}</th><td>{i}</td><td>{o}</td></tr>)}</tbody>
+              </table></div>
+            ))}</div>
+            <div className="d-tbl d-tbl--fit"><table>
+              <caption>Decisions, search, safety and speech</caption>
+              <thead><tr><th>Model</th><th>Price</th></tr></thead>
+              <tbody>{specialist.map(([k, id, v]) => <tr key={id}><th scope="row">{k} <code>{id}</code></th><td>{v}</td></tr>)}</tbody>
             </table></div>
             <div className="pmore__cols">
               <div><h3 className="mono">How a request is charged</h3><ul>{charging.map(c => <li key={c}>{c}</li>)}</ul></div>

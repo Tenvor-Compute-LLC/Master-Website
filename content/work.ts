@@ -5,11 +5,11 @@ export type UseCase = { tool: string; kind: string; status: string; title: strin
 export const cases: UseCase[] = [
   {
     tool: "OpenCode · Pi", kind: "Coding agents", status: "Live", art: "terminal",
-    alt: "An isometric desk: a monitor runs opencode --agent tenvor-agent and asks Allow or Deny before an edit; the request passes an approval gate on a light trail to a GPU node serving chat-35b-moe, and cached input costs $0.063 per 1M tokens",
+    alt: "An isometric desk: a monitor runs opencode --agent tenvor-agent and asks Allow or Deny before an edit; the request passes an approval gate on a light trail to a GPU node serving chat-35b-moe, and cached input costs half the input price",
     title: "A coding agent on open models, set up in one line",
     body: "Run OpenCode or Pi on Tenvor with one setup command. The tenvor-agent asks before every tool call, and follow-up turns can reuse cached input at half the input price.",
     href: "/docs/integrations/pi", link: "Read the Pi guide",
-    kpis: [{ value: "1 line", label: "Setup command" }, { value: "$0.063", label: "Cached input per 1M" }, { value: "64K", label: "Context tokens" }],
+    kpis: [{ value: "1 line", label: "Setup command" }, { value: "Half price", label: "Cached input" }, { value: "64K", label: "Context tokens" }],
   },
   {
     tool: "OpenAI SDK", kind: "Chat apps", status: "Live", art: "failover",
@@ -17,7 +17,7 @@ export const cases: UseCase[] = [
     title: "A chat app that rides out a dropped node",
     body: "Point the OpenAI SDK you already use at Tenvor's base URL. Streaming, tools and reasoning work, and if a node fails before it replies, a free node may retry it once.",
     href: "/docs/api/chat-completions", link: "Read the API reference",
-    kpis: [{ value: "$0.126", label: "Input per 1M tokens" }, { value: "$0.00", label: "Failed requests billed" }, { value: "$0.25", label: "Free credit, no card" }],
+    kpis: [{ value: "$0.06", label: "Input per 1M tokens" }, { value: "$0.00", label: "Failed requests billed" }, { value: "$0.25", label: "Free credit, no card" }],
   },
   {
     tool: "Tenvor Node", kind: "Run a node", status: "Invite only", art: "node",

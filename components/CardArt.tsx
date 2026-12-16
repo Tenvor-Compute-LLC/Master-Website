@@ -116,7 +116,7 @@ const scenes: Record<Art, ReactNode> = {
     <Lbl s="tenvor-agent" p={[40, 26, 84]} />
     <Lbl s="asks before every tool call" p={[81, 84, 34]} c="is-on" />
     <Lbl s="chat-35b-moe" p={[116, 37, 66]} />
-    <Lbl s="cached input $0.063 / 1M" p={[80, 116, 6]} />
+    <Lbl s="cached input half price" p={[80, 116, 6]} />
   </>,
 
   // OpenCode setup: one command in a terminal, the OpenCode package lands on the deck
@@ -170,7 +170,7 @@ const scenes: Record<Art, ReactNode> = {
       <text className="b">Receipt</text>
       <text y="9">tokens in</text><text x="30" y="9" textAnchor="end">14</text>
       <text y="17">tokens out</text><text x="30" y="17" textAnchor="end">9</text>
-      <text y="29" className="a">≈ $0.000009</text>
+      <text y="29" className="a">$0.000134</text>
     </g>
     <Lbl s="5 steps" p={[78, 92, 6]} c="is-on" />
     <Lbl s="chat-35b-moe" p={[116, 35, 62]} />
@@ -186,12 +186,12 @@ const scenes: Record<Art, ReactNode> = {
     <Box x={19} y={63} z={28} w={60} d={1} h={84} c="iso__paper" />
     <g transform={onFace(23, 64, 108)} className="iso__txt iso__txt--ink">
       <text className="b">Receipt</text><text x="53" textAnchor="end" className="s">chat-35b-moe</text>
-      {[["input 14", "$0.0000018"], ["cached 0", "$0.0000000"], ["output 9", "$0.0000073"], ["failed try", "$0.00"]].map(([k, c], i) =>
+      {[["input 14", "$0.0000008"], ["cached 0", "$0.0000000"], ["output 9", "$0.0000032"], ["failed try", "$0.00"]].map(([k, c], i) =>
         <g key={k} className="iso__in" style={at(0.3 + i * 0.45)}><text y={12 + i * 9}>{k}</text><text x="53" y={12 + i * 9} textAnchor="end">{c}</text></g>)}
       <path className="iso__rule" d="M0 47.5H53" />
-      <g className="iso__in" style={at(2.2)}><text y="58">charged</text><text x="53" y="58" textAnchor="end" className="a">≈ 9 µUSD</text></g>
+      <g className="iso__in" style={at(2.2)}><text y="58">minimum</text><text x="53" y="58" textAnchor="end" className="a">$0.000134</text></g>
     </g>
-    <Lbl s="$0.126 / 1M in" p={[120, 14, 24]} />
+    <Lbl s="$0.06 / 1M in" p={[120, 14, 24]} />
     <Lbl s="failed try $0.00" p={[16, 110, 40]} c="is-on" />
     <Lbl s="one per request" p={[113, 92, 30]} />
     <Lbl s="1M micro-USD = $1" p={[60, 128, 6]} />

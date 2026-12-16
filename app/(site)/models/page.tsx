@@ -35,7 +35,7 @@ export default function Page() {
           <div className="wrap">
             <Head num="02" eyebrow="Live now" title={`${live.name}.`} side={live.text} />
             <div className="stats stats--3 reveal">
-              {live.prices.map(([v, l], i) => <div key={l} style={{ "--i": i } as CSSProperties}><small className="mono">{l}</small><b className={i === 0 ? "accent" : undefined}>{v}</b><small className="mono">per million tokens</small><span className="bar"><span></span></span></div>)}
+              {live.prices.map(([v, l], i) => <div key={l} style={{ "--i": i } as CSSProperties}><small className="mono">{l}</small><b className={i === 0 ? "accent" : undefined}>{v}</b><small className="mono">{v[0] === "$" ? "per million tokens" : "of the input price"}</small><span className="bar"><span></span></span></div>)}
             </div>
             <p className="pmore__note mono mdl__per">{live.per}</p>
             <div className="grid3 grid3--2 mdl__pair">

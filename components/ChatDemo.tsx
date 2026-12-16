@@ -34,11 +34,11 @@ export default function ChatDemo() {
   const shown = Math.ceil(clamp((e - 3300) / 2000) * words.length);
   const k = 1 - (1 - clamp((e - 5500) / 900)) ** 3;
   const chips = e >= 5500 ? Math.min(3, Math.floor((e - 5500) / 180) + 1) : 0;
-  const rc = [`$${(0.000196 * k).toFixed(6)}`, `${Math.round(1224 * k).toLocaleString("en-US")} tokens`, `${Math.round(52 * k)} tokens`];
+  const rc = [`$${(0.000134 * k).toFixed(6)}`, `${Math.round(1224 * k).toLocaleString("en-US")} tokens`, `${Math.round(52 * k)} tokens`];
 
   return (
     <figure ref={box} className={`agent chat__win reveal${e > LOOP - 450 ? " is-out" : ""}`}>
-      <figcaption className="s-vh">A sample conversation in Chat &amp; Work. You ask: {sample.ask} {sample.model} replies: {sample.reply} Its receipt: a charge of $0.000196, 1,224 prompt tokens and 52 completion tokens.</figcaption>
+      <figcaption className="s-vh">A sample conversation in Chat &amp; Work. You ask: {sample.ask} {sample.model} replies: {sample.reply} Its receipt: a charge of $0.000134, 1,224 prompt tokens and 52 completion tokens.</figcaption>
       <div aria-hidden="true">
         <div className="agent__top"><span className="agent__ico"><img src="/img/logo-t.svg" alt="" /></span><b>Chat &amp; Work</b><span className="mono live"><i className="dot"></i>Sample</span></div>
         <div className="chat__log">

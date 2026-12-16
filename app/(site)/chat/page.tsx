@@ -19,7 +19,7 @@ export default function Page() {
             <div className="reveal">
               <Eyebrow num="01">Chat &amp; Work</Eyebrow>
               <H2 h1>{hero.title}</H2>
-              <p className="lead">Ask a question, or hand over a file. <a href="#mode-chat">Chat</a> answers and can search the web. <a href="#mode-work">Work</a> can also run code on your files and hand back the results. You pay for what you use: a short message is about $0.0002.</p>
+              <p className="lead">Ask a question, or hand over a file. <a href="#mode-chat">Chat</a> answers and can search the web. <a href="#mode-work">Work</a> can also run code on your files and hand back the results. You pay for what you use: a short message is about $0.0001.</p>
               <div className="band__cta"><Btn href={CONSOLE} variant="accent">Sign up</Btn><Btn href={CONSOLE} variant="ghost">Sign in</Btn></div>
               <p className="mono chat__start">{hero.start}</p>
             </div>

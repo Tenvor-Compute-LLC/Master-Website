@@ -39,13 +39,13 @@ export const payg: Plan[] = [
   {
     name: "Free start", sub: "New accounts", amount: "$0.25", per: " free credit",
     blurb: "Every new account gets free credit to try the API, Chat and Work. No card needed.",
-    features: ["No card needed", "One API key for API and Work", "Chat message about $0.0002", "Spend cap $0.10 per Work task", "Failed requests billed $0"],
+    features: ["No card needed", "One API key for API and Work", "Chat message about $0.0001", "Spend cap $0.10 per Work task", "Failed requests billed $0"],
     cta: "Get API key", href: consoleHref,
   },
   {
-    name: "Pay per token", tag: "Live now", sub: "Prepaid credit", amount: "$0.126", per: " / 1M in", hot: true,
-    blurb: "Output $0.81 and cached input $0.063 per 1M tokens. Minimum $0.000134 a request.",
-    features: ["Qwen 3.6 35B, 65,536-token context", "OpenAI-compatible API", "A receipt on every request", "Cached input at half price", "Web search about $0.007", "Work sandbox $0.000046 a second"],
+    name: "Pay per token", tag: "Live now", sub: "Prepaid credit", amount: "$0.06", per: " / 1M in", hot: true,
+    blurb: "Tenvor Fast, Standard speed. Output $0.36 per 1M tokens. Minimum $0.000134 a request.",
+    features: ["Tenvor Fast, 65,536-token context", "OpenAI-compatible API", "A receipt on every request", "Web search about $0.007", "Work sandbox $0.000046 a second"],
     cta: "Get API key", href: consoleHref,
   },
   {
@@ -77,7 +77,20 @@ export const compare = {
   note: "*Usage at API prices, as a fresh $1.75 (Lite), $3.75 (Plus) or $5.75 (Max) each week: about 12.8M, 27.3M or 41.9M tokens at a typical coding-agent mix. An included chat message carries up to the last 8,000 tokens of the conversation and replies with up to 1,000 tokens. Billed monthly. Cancel anytime.",
 };
 
-export const rates = { model: "MoE Chat (35B-A3B)", id: "chat-35b-moe", context: "65,536 tokens", input: "$0.126", cached: "$0.063", output: "$0.81" };
+/** Pay-as-you-go list, USD per 1M tokens unless the row says otherwise. The API catalog (/api/catalog/public) must charge the same. */
+export const tiered = [
+  { name: "Tenvor Fast", id: "tenvor-fast", rows: [["Standard", "$0.06", "$0.36"], ["Priority", "$0.072", "$0.432"], ["Ultrafast", "$0.084", "$0.504"]] },
+  { name: "Tenvor Cyber", id: "tenvor-cyber", rows: [["Standard", "$0.072", "$0.432"], ["Priority", "$0.0864", "$0.5184"], ["Ultrafast", "$0.1008", "$0.6048"]] },
+];
+export const specialist = [
+  ["Decisions 2B", "tenvordecisions-2b", "$0.844 in · $0.211 out"],
+  ["Decisions 4B", "tenvordecisions-4b", "$0.1055 in · $0.422 out"],
+  ["Embeddings", "tenvor-embeddings", "$0.01"],
+  ["Reranker", "tenvor-reranker-v2-m3", "$0.11"],
+  ["Guard 0.6B", "tenvorguard-0.6b", "$0.0422"],
+  ["Guard 4B", "tenvorguard-4b", "$0.422"],
+  ["Kokoro speech", "kokoro-82m", "$2.495 per 1M characters"],
+];
 
 export const charging = [
   "Each request is charged for its tokens or the minimum of $0.000134, whichever is larger.",
@@ -87,6 +100,6 @@ export const charging = [
 ];
 
 export const example = {
-  rows: [["500 tokens in", "$0.000063"], ["150 tokens out", "$0.000122"], ["Charged", "$0.000185"], ["× 10,000 a month", "$1.85"]],
-  note: "An estimate. The receipt for each request is the charge.",
+  rows: [["5,000 tokens in", "$0.00030"], ["1,000 tokens out", "$0.00036"], ["Charged", "$0.00066"], ["× 10,000 a month", "$6.60"]],
+  note: "An estimate for Tenvor Fast at Standard speed. The receipt for each request is the charge.",
 };
