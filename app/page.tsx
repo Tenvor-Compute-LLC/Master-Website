@@ -37,7 +37,7 @@ export default function Home() {
         <Projects />
         <Integrations />
         <Testimonials />
-        <CtaBand num="06" eyebrow="Pricing" title="Pay monthly or per token." text="New accounts start with $0.25 of free credit; failed requests cost $0."
+        <CtaBand num="06" eyebrow="Pricing" title="Pay monthly or per token." text="New accounts start with $0.25 of free credit. If a node fails, you won’t pay for that attempt."
           primary={{ href: "/pricing", label: "See pricing" }} secondary={{ href: "/products", label: "Explore products" }} />
       </main>
       <Footer />

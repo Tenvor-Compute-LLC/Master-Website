@@ -12,7 +12,7 @@ export const sample = {
   model: "Tenvor-35B",
   reply: "A graphics card is the part of a computer that draws the picture. It does lots of small sums at the same time. An AI needs the same kind of sums, so a PC with a good graphics card can run one.",
   receipt: [["charge", "$0.000196"], ["prompt", "1,224 tokens"], ["completion", "52 tokens"]],
-  note: "You pay per token (roughly, pieces of words): about 5,100 replies like this for $1.",
+  note: "You pay per token (roughly, pieces of words), with a minimum per request.",
 };
 
 export const modes = {

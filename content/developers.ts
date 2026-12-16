@@ -78,7 +78,7 @@ export const response = {
 
 export const price = {
   rows: [["$0.126", "per million tokens in"], ["$0.81", "per million tokens out"], ["65,536", "tokens in the context window"]],
-  text: "You pay per token (roughly, pieces of words): about 6,000 replies like the sample for $1.",
+  text: "You pay per token (roughly, pieces of words), with a minimum per request.",
   plans: "Monthly plans and card payments are not open yet.",
 };
 

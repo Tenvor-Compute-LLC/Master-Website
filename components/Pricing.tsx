@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type KeyboardEvent } from "react";
-import { charging, compare, contactHref, example, pricingTabs, rates } from "@/content/pricing";
+import { charging, compare, contactHref, example, plansOpen, pricingTabs, rates } from "@/content/pricing";
 import "@/app/styles/anim-docs.css";
 import Head from "./Head";
 import PriceReceipt from "./PriceReceipt";
@@ -24,7 +24,7 @@ export default function Pricing() {
   return (
     <section className="sec" id="pricing">
       <div className="wrap">
-        <Head num="01" h1 eyebrow="Pricing" title="Pay monthly or per token." side="Pick a monthly plan, or pay as you go. New accounts start with $0.25 of free credit; failed requests cost $0." />
+        <Head num="01" h1 eyebrow="Pricing" title="Pay monthly or per token." side="Pick a monthly plan, or pay as you go. New accounts start with $0.25 of free credit; if a node fails, you won’t pay for that attempt." />
         <div className="ptabs mono" role="tablist" aria-label="Pricing options" onKeyDown={onKey}>
           {pricingTabs.map((t, i) => (
             <button key={t.id} ref={el => { tabRefs.current[i] = el; }} type="button" role="tab" id={`ptab-${t.id}`}
@@ -40,7 +40,9 @@ export default function Pricing() {
               <p className="amt">{p.amount}{p.per && <small className="mono">{p.per}</small>}</p>
               <p>{p.blurb}</p>
               <ul>{p.features.map(f => <li key={f}><svg aria-hidden="true"><use href="#i-check" /></svg>{f}</li>)}</ul>
-              <Btn href={p.href} variant={p.hot ? "accent" : "ghost"} block>{p.cta}</Btn>
+              {cur.id === "monthly" && !plansOpen
+                ? <p className="mono sub">Purchases unavailable</p>
+                : <Btn href={p.href} variant={p.hot ? "accent" : "ghost"} block>{p.cta}</Btn>}
             </div>
           ))}
         </div>

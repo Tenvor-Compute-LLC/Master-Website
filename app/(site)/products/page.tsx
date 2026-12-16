@@ -13,7 +13,7 @@ export default function Page() {
       <main className="subpage">
         <Services />
         <Stats />
-        <CtaBand num="03" eyebrow="Pricing" title="Pay monthly or per token." text="New accounts start with $0.25 of free credit; failed requests cost $0."
+        <CtaBand num="03" eyebrow="Pricing" title="Pay monthly or per token." text="New accounts start with $0.25 of free credit. If a node fails, you won’t pay for that attempt."
           primary={{ href: "/pricing", label: "See pricing" }} secondary={{ href: "/docs/quickstart", label: "Read the quickstart" }} />
       </main>
       <PageEffects intro={false} />

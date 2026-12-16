@@ -11,6 +11,9 @@ export type Plan = {
   hot?: boolean;
 };
 
+/** The one switch for plan purchases: the checkout button shows only when true. Billing decides when. */
+export const plansOpen = false;
+
 export const contactHref = "mailto:support@tenvor.io?subject=Tenvor%20team%20or%20enterprise%20pricing";
 const consoleHref = "https://app.tenvor.io/console?view=keys";
 
@@ -39,7 +42,7 @@ export const payg: Plan[] = [
   {
     name: "Free start", sub: "New accounts", amount: "$0.25", per: " free credit",
     blurb: "Every new account gets free credit to try the API, Chat and Work. No card needed.",
-    features: ["No card needed", "One API key for API and Work", "Chat message about $0.0002", "Spend cap $0.10 per Work task", "Failed requests billed $0"],
+    features: ["No card needed", "One API key for API and Work", "Chat message about $0.0002", "Spend cap $0.10 per Work task", "Failed node attempts billed $0"],
     cta: "Get API key", href: consoleHref,
   },
   {
