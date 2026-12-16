@@ -15,7 +15,7 @@ that is not sensitive. Requests are never logged or kept.
 
 1. Sign up on https://tenvor.io. No card is needed, and a new account starts
    with $0.25 of free credit.
-2. In the Console (https://tenvor.io/console), open API keys and create a key.
+2. In the Console (https://app.tenvor.io/console?view=keys), open API keys and create a key.
    It starts with `sk-dc-`. It is shown once, and Tenvor cannot show it again.
    Tenvor may ask you to verify it is you again first.
 3. Put the key in an environment variable named `TENVOR_API_KEY`. Keep it out of
