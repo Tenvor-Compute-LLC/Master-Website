@@ -1,7 +1,7 @@
 export const head = {
   kicker: "Models",
   title: "Open models, one API.",
-  intro: "Call any model below by its id, with the OpenAI SDK you already use.",
+  intro: "Call Tenvor Fast by its id, with the OpenAI SDK you already use.",
 };
 
 export const live = {
