@@ -2,9 +2,9 @@
 # Pi's own installer runs only if you answer yes, and only from a copy pinned by SHA-256.
 #
 # In PowerShell or Windows Terminal (it asks for your key at a hidden prompt):
-#   irm https://app.tenvor.io/setup/pi.ps1 | iex
+#   irm https://www.tenvor.io/setup/pi.ps1 | iex
 # With an option, such as --remove or --rotate-key:
-#   & ([scriptblock]::Create((irm https://app.tenvor.io/setup/pi.ps1))) --remove
+#   & ([scriptblock]::Create((irm https://www.tenvor.io/setup/pi.ps1))) --remove
 # Saved as a file, it runs the same way:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\tenvor-pi.ps1 --remove
 #
@@ -15,8 +15,8 @@
   Set-StrictMode -Version 2
   $ErrorActionPreference = 'Stop'
 
-  $TenvorHelperUrl = 'https://app.tenvor.io/setup/pi.py'
-  $TenvorHelperSha256 = 'b1e645d3398cdd98ad1805acb531172604886b5b8a187a9d457ba4929603dcd2'
+  $TenvorHelperUrl = 'https://www.tenvor.io/setup/pi.py'
+  $TenvorHelperSha256 = '2f614efc5098415b07dab38bab826b34b67119c2f8168a33c25326cf297ab03e'
   $MinimumPython = '3.8'
 
   # A stop with a message for you. It is thrown, so it ends this script block and not your PowerShell session.
@@ -31,7 +31,7 @@
       Stop-Setup 'Tenvor setup needs Windows PowerShell 5.1 or PowerShell 7. Update PowerShell, then run this command again.'
     }
     if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
-      Stop-Setup 'This launcher is for Windows. On Linux and macOS, use https://app.tenvor.io/setup/pi.sh instead.'
+      Stop-Setup 'This launcher is for Windows. On Linux and macOS, use https://www.tenvor.io/setup/pi.sh instead.'
     }
 
     # curl.exe from the Windows folder, never one found in the current folder.
@@ -100,7 +100,7 @@
     if ($bytes.Length -gt 1048576 -or $actual -ne $TenvorHelperSha256) {
       Stop-Setup ("Tenvor setup: downloaded helper failed SHA-256 verification; nothing was configured. " +
         "If you saved this launcher a while ago it may be out of date, because the helper it checks for " +
-        "has been replaced. Run the setup command again instead: irm https://app.tenvor.io/setup/pi.ps1 | iex")
+        "has been replaced. Run the setup command again instead: irm https://www.tenvor.io/setup/pi.ps1 | iex")
     }
 
     # Credentials are prompted for by Python with echo disabled, never passed as arguments. -I keeps PYTHONPATH,

@@ -39,7 +39,7 @@ else:
 
 API_BASE = "https://orchestrator.tenvor.io"
 CATALOG_URL = f"{API_BASE}/api/catalog/public"
-MODEL_ID = "chat-35b-moe"
+MODEL_ID = "tenvor-fast"
 MODEL_REF = f"tenvor/{MODEL_ID}"
 AGENT_ID = "tenvor-agent"
 STATE_FILENAME = ".tenvor-opencode-state.json"
@@ -53,8 +53,8 @@ OPENCODE_INSTALLER_URL = (
 OPENCODE_INSTALLER_SHA256 = "fc3c1b2123f49b6df545a7622e5127d21cd794b15134fc3b66e1ca49f7fb297e"
 MAX_CATALOG_BYTES = 1024 * 1024
 MAX_CONFIG_BYTES = 1024 * 1024
-CACHE_PLUGIN_URL = "https://app.tenvor.io/setup/tenvor-session-kv-plugin.mjs"
-CACHE_PLUGIN_SHA256 = "de4311f8d4bef789fb8f9335ddc4fe9f586bc25e648b6ef8fffe716d37c769f0"
+CACHE_PLUGIN_URL = "https://www.tenvor.io/setup/tenvor-session-kv-plugin.mjs"
+CACHE_PLUGIN_SHA256 = "1f174a6694326a7e4858bee8bf33dead27b6b493a848e7cae2c9ae54fb6a04c3"
 CACHE_PLUGIN_FILENAME = "tenvor-session-kv-plugin.mjs"
 CACHE_STATE_FILENAME = ".tenvor-opencode-cache-state.json"
 MAX_PLUGIN_BYTES = 256 * 1024
@@ -110,7 +110,7 @@ def validate_catalog(payload: Any) -> dict[str, Any]:
             sku
             for sku in payload["skus"]
             if isinstance(sku, dict)
-            and sku.get("tag") == MODEL_ID
+            and sku.get("model") == MODEL_ID
             and sku.get("availability") == "available"
         ),
         None,
