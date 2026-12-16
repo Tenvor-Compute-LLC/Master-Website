@@ -14,7 +14,7 @@ const json = (body: object, status = 200) => Response.json(body, { status });
 export async function POST(req: Request) {
   // Same-origin only: the form posts from this site.
   const origin = req.headers.get("origin"), host = req.headers.get("host");
-  if (origin && host && new URL(origin).host !== host) return json({ error: "Bad origin." }, 403);
+  if (origin && host && (!URL.canParse(origin) || new URL(origin).host !== host)) return json({ error: "Bad origin." }, 403);
   if (Number(req.headers.get("content-length") ?? 0) > 20_000) return json({ error: "Message too long." }, 413);
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
@@ -22,6 +22,7 @@ export async function POST(req: Request) {
 
   let raw: Record<string, unknown>;
   try { raw = await req.json(); } catch { return json({ error: "Invalid request." }, 400); }
+  if (!raw || typeof raw !== "object") return json({ error: "Invalid request." }, 400);
   const r = validate(raw);
   if (!r.ok) return r.spam ? json({ ok: true }) : json({ errors: r.errors }, 422);
   const c = r.contact;

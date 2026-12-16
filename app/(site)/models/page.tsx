@@ -51,7 +51,7 @@ export default function Page() {
 
         <section className="sec" id="more">
           <div className="wrap">
-            <Head num="03" eyebrow="More models" title="One key for the rest." side="Security, decisions, search, safety and speech. Prices are on the Pricing page." />
+            <Head num="03" eyebrow="More models" title="The rest of the list." side="Security, decisions, search, safety and speech. Prices are on the Pricing page." />
             <div className="pmore reveal">
               <div className="d-tbl d-tbl--fit"><table>
                 <thead><tr><th scope="col">Model</th><th scope="col">Use</th></tr></thead>

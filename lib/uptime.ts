@@ -44,7 +44,8 @@ export async function getStatus(): Promise<Status> {
     })).filter(g => g.monitors.length);
     const inc = page.incident as { title?: unknown; content?: unknown } | null | undefined;
     return { state: "ok", groups, incident: inc && str(inc.title) ? { title: str(inc.title), content: str(inc.content, 1000) } : null, checkedAt: new Date().toISOString() };
-  } catch {
+  } catch (e) {
+    console.error("status source failed:", e);
     return { state: "error" };
   }
 }
