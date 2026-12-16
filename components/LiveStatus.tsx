@@ -12,7 +12,7 @@ export function overall(ms: Monitor[]): [string, string] {
   if (down) return ["Partial outage", "down"];
   if (ms.some(m => m.status === 3)) return ["Scheduled maintenance", "maint"];
   if (ms.every(m => m.status === 1)) return ["All systems operational", "up"];
-  return ["Checking", "pend"];
+  return ["Live status unavailable.", "pend"];
 }
 const cls = (s: number) => ["down", "up", "pend", "maint"][s] ?? "pend";
 const pct = (u: number | null) => (u === null ? "–" : `${(u * 100).toFixed(u >= 0.9999 ? 0 : 2)}%`);
@@ -22,14 +22,15 @@ export default function LiveStatus({ initial }: { initial: Status }) {
   const [st, setSt] = useState(initial);
 
   useEffect(() => {
-    const tick = () => { if (document.visibilityState === "visible") fetch("/api/status").then(r => r.json()).then(setSt).catch(() => {}); };
+    const tick = () => { if (document.visibilityState === "visible") fetch("/api/status").then(r => r.json()).then(setSt).catch(() => setSt({ state: "error" })); };
+    tick();
     const id = window.setInterval(tick, 60_000);
     return () => clearInterval(id);
   }, []);
 
   if (st.state !== "ok") return (
     <div className="ls ls--wait reveal">
-      <p className="ls__head"><i className="ls__dot ls--pend"></i><b>The status monitor could not be reached.</b></p>
+      <p className="ls__head"><i className="ls__dot ls--pend"></i><b>Live status unavailable.</b></p>
       <p className="ls__sub">This is a problem reaching our monitor, not a statement about the service. The page retries every minute.</p>
     </div>
   );

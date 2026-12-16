@@ -8,7 +8,7 @@ export default function StatusBadge() {
   const [[label, tone], set] = useState(["Service status", "pend"]);
 
   useEffect(() => {
-    const unknown = () => set(["Status unavailable", "pend"]);
+    const unknown = () => set(["Live status unavailable.", "pend"]);
     const tick = () => {
       if (document.visibilityState !== "visible") return;
       fetch("/api/status").then(r => r.json()).then((s: Status) => (s.state === "ok" ? set(overall(s.groups.flatMap(g => g.monitors))) : unknown())).catch(unknown);

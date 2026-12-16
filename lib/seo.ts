@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE = "https://tenvor.io";
+export const SITE = "https://www.tenvor.io";
 const ogImage = "/img/og-image.jpg";
 
 /** Plain-text summary of a page's intro, for meta description (~160 chars, cut at a word). */

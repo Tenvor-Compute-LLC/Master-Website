@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import SitePageView from "@/components/SitePage";
 import { checkoutPage, isPlan } from "@/content/pages/checkout";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Checkout | Tenvor", robots: { index: false, follow: true }, alternates: { canonical: "/checkout" } };
+export const metadata: Metadata = { ...pageMeta("Checkout | Tenvor", "/checkout", checkoutPage("plus").intro), robots: { index: false, follow: true } };
 
 type Props = { searchParams: Promise<{ plan?: string | string[] }> };
 

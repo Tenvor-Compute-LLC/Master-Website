@@ -2,7 +2,7 @@
 
 A plain-text copy of the first-request steps and the template for reporting a
 problem, for pasting into notes or an email. The guides at
-https://tenvor.io/docs are the source. Where this page and a guide differ,
+https://www.tenvor.io/docs are the source. Where this page and a guide differ,
 the guide is right.
 
 Tenvor is in alpha. Capacity is limited, and
@@ -13,7 +13,7 @@ that is not sensitive. Requests are never logged or kept.
 
 ## First request
 
-1. Sign up on https://tenvor.io. No card is needed, and a new account starts
+1. Sign up on https://www.tenvor.io. No card is needed, and a new account starts
    with $5 of free credit, valid for 14 days. It is given once per email address.
 2. In the Console (https://app.tenvor.io/console?view=keys), open API keys and create a key.
    It starts with `sk-dc-`. It is shown once, and Tenvor cannot show it again.
@@ -43,8 +43,8 @@ that is not sensitive. Requests are never logged or kept.
 
 ## Before you rely on it
 
-- The model, its limits and the prices are on https://tenvor.io/models and
-  https://tenvor.io/pricing. They change, so check them there.
+- The model, its limits and the prices are on https://www.tenvor.io/models and
+  https://www.tenvor.io/pricing. They change, so check them there.
 - If a request fails on a node before any output is sent, Tenvor may retry it
   once on another node, if one is free. You are not charged for the attempt that
   failed. If a request fails on a node after output has started, you are not
@@ -63,7 +63,7 @@ that is not sensitive. Requests are never logged or kept.
 ## If a request fails
 
 Start with the HTTP status and the error code. Each one is explained at
-https://tenvor.io/docs/troubleshooting. The common ones:
+https://www.tenvor.io/docs/troubleshooting. The common ones:
 
 - 400 `unknown_parameter`, `invalid_value` and the other 400 codes: the request
   has a field or value the API does not accept, or the messages are out of
