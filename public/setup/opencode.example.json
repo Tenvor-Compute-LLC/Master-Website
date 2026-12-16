@@ -9,7 +9,7 @@
         "apiKey": "{file:tenvor-api-key}"
       },
       "models": {
-        "chat-35b-moe": {
+        "tenvor-fast": {
           "name": "Tenvor MoE Chat (35B-A3B)",
           "reasoning": true,
           "interleaved": {
@@ -38,7 +38,7 @@
     "tenvor-agent": {
       "description": "Tenvor alpha with explicit approval for every workspace tool",
       "mode": "primary",
-      "model": "tenvor/chat-35b-moe",
+      "model": "tenvor/tenvor-fast",
       "permission": {
         "*": "ask",
         "external_directory": "deny"

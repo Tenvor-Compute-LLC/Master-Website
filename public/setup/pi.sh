@@ -3,8 +3,8 @@
 # Pi's own installer runs only if you answer yes, and only from a copy pinned by SHA-256.
 set -euo pipefail
 
-readonly tenvor_helper_url='https://app.tenvor.io/setup/pi.py'
-readonly tenvor_helper_sha256='b1e645d3398cdd98ad1805acb531172604886b5b8a187a9d457ba4929603dcd2'
+readonly tenvor_helper_url='https://www.tenvor.io/setup/pi.py'
+readonly tenvor_helper_sha256='2f614efc5098415b07dab38bab826b34b67119c2f8168a33c25326cf297ab03e'
 
 if ! command -v python3 >/dev/null 2>&1 ||
    ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))'; then
@@ -36,7 +36,7 @@ if len(content) > 1048576 or hashlib.sha256(content).hexdigest() != sys.argv[2]:
         "Tenvor setup: downloaded helper failed SHA-256 verification; nothing was configured. "
         "If you saved this launcher a while ago it may be out of date, because the helper it checks for "
         "has been replaced. Download the launcher again with "
-        "'curl -fsS https://app.tenvor.io/setup/pi.sh -o tenvor-pi.sh' and run it again."
+        "'curl -fsS https://www.tenvor.io/setup/pi.sh -o tenvor-pi.sh' and run it again."
     )
 PY
 

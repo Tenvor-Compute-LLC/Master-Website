@@ -173,7 +173,7 @@ export function createSessionKVClient({
     const raw = await original.text();
     if (Buffer.byteLength(raw) > MAX_REQUEST_BYTES) throw new Error('Client request exceeds bound');
     const body = JSON.parse(raw);
-    if (body.model !== 'chat-35b-moe' || body.stream !== true) throw new Error('Unsupported cache request');
+    if (body.model !== 'tenvor-fast' || body.stream !== true) throw new Error('Unsupported cache request');
     const fingerprint = hash(raw);
     const key = entry.scope + ':' + identity;
     let request = requests.get(key);
@@ -365,7 +365,7 @@ export const TenvorSessionKVPlugin = async (_input, options = {}) => {
     },
     auth: { provider: 'tenvor', methods: [], loader: async () => ({ fetch: transport.fetch }) },
     'chat.headers': async (input, output) => {
-      if (input.model.providerID !== 'tenvor' || input.model.id !== 'chat-35b-moe') return;
+      if (input.model.providerID !== 'tenvor' || input.model.id !== 'tenvor-fast') return;
       if (!configured) throw new Error('Tenvor guarded transport was not installed');
       Object.assign(output.headers, transport.headersFor(input.sessionID));
     },

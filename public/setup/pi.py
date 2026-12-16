@@ -4,9 +4,9 @@
 What it touches, and nothing else, all inside Pi's agent directory
 (``~/.pi/agent``, or ``PI_CODING_AGENT_DIR`` when that is set):
 
-* ``models.json``   adds the ``tenvor`` provider and the ``chat-35b-moe`` model
+* ``models.json``   adds the ``tenvor`` provider and the ``tenvor-fast`` model
 * ``auth.json``     stores the Tenvor API key as Pi's own credential store does
-* ``settings.json`` makes tenvor/chat-35b-moe Pi's default model, but only when
+* ``settings.json`` makes tenvor/tenvor-fast Pi's default model, but only when
   you have not chosen one; an existing default is never replaced
 * ``.tenvor-pi-state.json`` remembers exactly what was added, so it can be undone
 * ``extensions/tenvor-session-kv.js`` is a small Pi extension that turns on Tenvor's session
@@ -66,7 +66,7 @@ else:
 
 API_BASE = "https://orchestrator.tenvor.io"
 CATALOG_URL = f"{API_BASE}/api/catalog/public"
-MODEL_ID = "chat-35b-moe"
+MODEL_ID = "tenvor-fast"
 PROVIDER_ID = "tenvor"
 MODEL_REF = f"{PROVIDER_ID}/{MODEL_ID}"
 # Pi asks for min(maxTokens, contextWindow - its own size estimate - 4,096) tokens of
@@ -357,7 +357,7 @@ def validate_catalog(payload: Any) -> Dict[str, Any]:
     model = next(
         (
             sku for sku in payload["skus"]
-            if isinstance(sku, dict) and sku.get("tag") == MODEL_ID and sku.get("availability") == "available"
+            if isinstance(sku, dict) and sku.get("model") == MODEL_ID and sku.get("availability") == "available"
         ),
         None,
     )
@@ -3285,7 +3285,7 @@ def _install_signal_handlers() -> None:
 # file and run `python3 scripts/pin_pi_setup.py` from the site folder, which copies it in and re-pins everything.
 # Read it before you run this setup if you like: it is plain JavaScript, it has no imports, and its first
 # comment says what it does and what it relies on in Pi.
-CACHE_EXTENSION_SHA256 = "e6d58a94253ce7fda36dcc561a3d19c78cded006f214bb702c02d174b7a5098e"
+CACHE_EXTENSION_SHA256 = "1079a80ec983c6e3ea9a0ba08a3f297e11efa1458f809669ad4bdfb9dfabe0d0"
 CACHE_EXTENSION_SOURCE = r"""// Tenvor session cache for Pi (https://tenvor.io).
 //
 // Installed by Tenvor's Pi setup as <Pi folder>/extensions/tenvor-session-kv.js,
@@ -3397,7 +3397,7 @@ CACHE_EXTENSION_SOURCE = r"""// Tenvor session cache for Pi (https://tenvor.io).
 // hand, so it is left alone.
 
 const PROVIDER = "tenvor";
-const MODEL = "chat-35b-moe";
+const MODEL = "tenvor-fast";
 const API = "openai-completions";
 const BASE_URL = "https://orchestrator.tenvor.io/v1";
 
