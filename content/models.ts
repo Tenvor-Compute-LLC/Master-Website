@@ -10,7 +10,7 @@ export const live = {
   id: "chat-35b-moe",
   text: "A mixture-of-experts model: 35 billion parameters, 3 billion of them active for each token.",
   tags: ["64K context", "tools", "reasoning", "streaming", "4-bit · Q4_K_XL", "Apache-2.0"],
-  prices: [["$0.126", "Input"], ["$0.063", "Cached input"], ["$0.81", "Output"]],
+  prices: [["$0.06", "Input"], ["Half", "Cached input"], ["$0.36", "Output"]],
   per: "per million tokens · minimum $0.000134 a request",
   rows: [["Parameters", "35B · 3B active"], ["In Chat & Work", "Tenvor-35B"],
     // from Tenvor's public catalog, orchestrator.tenvor.io/api/catalog/public (read 2026-11-22)

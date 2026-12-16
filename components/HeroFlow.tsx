@@ -86,7 +86,7 @@ export default function HeroFlow() {
       </div>
       <div className="flow__foot mono">
         <span><i className="dot"></i>{flowLogs[tick % 5]}</span>
-        <span className="flow__stats">Context <b>64K</b> · Tested <b>35+ tok/s</b> · Input <b>$0.126 / 1M</b></span>
+        <span className="flow__stats">Context <b>64K</b> · Tested <b>35+ tok/s</b> · Input <b>$0.06 / 1M</b></span>
       </div>
     </div>
   );

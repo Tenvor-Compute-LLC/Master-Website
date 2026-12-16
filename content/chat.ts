@@ -11,8 +11,8 @@ export const sample = {
   ask: "Explain a graphics card to a ten-year-old.",
   model: "Tenvor-35B",
   reply: "A graphics card is the part of a computer that draws the picture. It does lots of small sums at the same time. An AI needs the same kind of sums, so a PC with a good graphics card can run one.",
-  receipt: [["charge", "$0.000196"], ["prompt", "1,224 tokens"], ["completion", "52 tokens"]],
-  note: "You pay per token (roughly, pieces of words): about 5,100 replies like this for $1.",
+  receipt: [["charge", "$0.000134"], ["prompt", "1,224 tokens"], ["completion", "52 tokens"]],
+  note: "You pay per token (roughly, pieces of words): about 7,400 replies like this for $1.",
 };
 
 export const modes = {
@@ -26,7 +26,7 @@ export const modes = {
 export const cost = {
   text: "Monthly plans and card payments are not open yet. On a plan, chat comes with its own weekly messages. New accounts start with $0.25.",
   rows: [
-    ["A short message", "about $0.0002"],
+    ["A short message", "about $0.0001"],
     ["A web search", "about $0.007"],
     ["Sandbox time", "$0.000046 per second"],
     ["Spend cap per task", "$0.10 on free credit, $0.25 otherwise; you can change it in Work"],
