@@ -4,7 +4,7 @@
 
 - API: OpenAI-compatible. Change only the base URL and the key; the OpenAI SDKs, curl, JetBrains AI Assistant, OpenCode and Pi work.
 - Main model: Tenvor Fast (`tenvor-fast`), 64K context, tool calls, reasoning and streaming. Also listed: Tenvor Cyber, and decision, embedding, reranking, safety and speech models.
-- Pricing: Tenvor Fast (tenvor-fast, Standard speed) $0.06 per million input tokens, $0.36 per million output tokens. Full list on the Pricing page. Failed requests are never billed. Monthly plans: Lite $6, Plus $12.50, Max $19.
+- Pricing: Tenvor Fast (tenvor-fast, Standard speed) $0.06 per million input tokens, $0.36 per million output tokens. Full list on the Pricing page. Failed requests are never billed. Monthly plans: Lite $6, Plus $12.50, Max $19, each with a weekly allowance and a 5-hour limit.
 - Data: requests are never logged or kept; a request's files are erased when it finishes. The node operator can read the prompt, so keep sensitive data out during the alpha.
 - Operators: anyone invited can run a node on an NVIDIA GPU with 10 GB+ of video memory (Windows 11 or Linux).
 - Contact: support@tenvor.io. Security reports: security@tenvor.io.

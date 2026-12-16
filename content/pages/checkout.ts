@@ -3,9 +3,9 @@
 import type { SitePage } from "./types";
 
 export const plans = {
-  lite: { name: "Lite", price: "$6", week: "$1.75", tokens: "12.8M", month: "$7.00", msgs: "250", more: "16%" },
-  plus: { name: "Plus", price: "$12.50", week: "$3.75", tokens: "27.3M", month: "$15.00", msgs: "600", more: "20%" },
-  max: { name: "Max", price: "$19", week: "$5.75", tokens: "41.9M", month: "$23.00", msgs: "900", more: "21%" },
+  lite: { name: "Lite", price: "$6", week: "$1.75", five: "$0.70", tokens: "27.0M", month: "$7.00", msgs: "250", more: "16%" },
+  plus: { name: "Plus", price: "$12.50", week: "$3.75", five: "$1.50", tokens: "57.8M", month: "$15.00", msgs: "600", more: "20%" },
+  max: { name: "Max", price: "$19", week: "$5.75", five: "$2.30", tokens: "88.6M", month: "$23.00", msgs: "900", more: "21%" },
 };
 export type PlanId = keyof typeof plans;
 export const isPlan = (p: unknown): p is PlanId => typeof p === "string" && Object.hasOwn(plans, p);
@@ -30,13 +30,14 @@ export function checkoutPage(id: PlanId): SitePage {
 <div><dt>Plan</dt><dd>${p.name}</dd></div>
 <div><dt>Price</dt><dd>${p.price} a month</dd></div>
 <div><dt>Allowance each week</dt><dd>${p.week} of usage<span>(≈ ${p.tokens} tokens*)</span></dd></div>
+<div><dt>5-hour limit</dt><dd>${p.five} of that allowance</dd></div>
 <div><dt>Each month, at API prices</dt><dd>${p.month}</dd></div>
 <div><dt>Included chat messages</dt><dd>${p.msgs} a week*</dd></div>
 </dl>
 <p><b>${p.more} more usage than pay-as-you-go</b></p>
-<small>*Usage at API prices, as a fresh $1.75 (Lite), $3.75 (Plus) or $5.75 (Max) each week: about 12.8M, 27.3M or 41.9M tokens at a typical coding-agent mix. An included chat message carries up to the last 8,000 tokens of the conversation and replies with up to 1,000 tokens.</small>
+<small>*Usage at API prices, as a fresh $1.75 (Lite), $3.75 (Plus) or $5.75 (Max) each week, with up to $0.70, $1.50 or $2.30 of it in any five hours: about 27.0M, 57.8M or 88.6M tokens at a typical coding-agent mix. An included chat message carries up to the last 8,000 tokens of the conversation and replies with up to 1,000 tokens.</small>
 <ul>
-<li>Your billing month is split into four equal parts. Each one starts with a fresh ${p.week}, and you can see exactly when the next one starts, in your own time zone.</li>
+<li>Your billing month is split into four equal parts. Each one starts with a fresh ${p.week}, and you can see exactly when the next one starts, in your own time zone. You can use up to ${p.five} of it in any five hours. After that, usage takes rollover credit, then credit you have bought, until the five hours free up.</li>
 <li>When a week ends, half of what you did not use is added to your account as rollover credit. Rollover credit expires 90 days after it is added and has no cash value.</li>
 <li>Your allowance covers every API key on your account, so it works in any app or coding agent that takes an OpenAI-compatible API, and in Work. Usage takes the week's allowance first, then rollover credit, then credit you have bought.</li>
 <li>${p.name} includes ${p.msgs} chat messages a week with Tenvor Fast in Chat &amp; Work, and they do not use your allowance. After those, chat uses the allowance, like everything else.</li>

@@ -17,20 +17,20 @@ const consoleHref = "https://app.tenvor.io/console?view=keys";
 export const monthly: Plan[] = [
   {
     name: "Lite", sub: "For trying it out", amount: "$6", per: " / month",
-    blurb: "$7 of usage a month at API prices: $1.75 fresh each week, about 12.8M tokens.",
-    features: ["250 chat messages a week", "16% more than pay-as-you-go", "Every API key and Work", "Half of unused rolls over", "Cancel anytime"],
+    blurb: "$7 of usage a month at API prices: $1.75 fresh each week, about 27.0M tokens.",
+    features: ["Up to $0.70 in any 5 hours", "250 chat messages a week", "16% more than pay-as-you-go", "Every API key and Work", "Half of unused rolls over", "Cancel anytime"],
     cta: "Choose Lite", href: "/checkout?plan=lite",
   },
   {
     name: "Plus", tag: "Recommended", sub: "For everyday use", amount: "$12.50", per: " / month", hot: true,
-    blurb: "$15 of usage a month at API prices: $3.75 fresh each week, about 27.3M tokens.",
-    features: ["Everything in Lite", "600 chat messages a week", "20% more than pay-as-you-go", "Rollover lasts 90 days", "Refund of unused month", "Cancel anytime"],
+    blurb: "$15 of usage a month at API prices: $3.75 fresh each week, about 57.8M tokens.",
+    features: ["Everything in Lite", "Up to $1.50 in any 5 hours", "600 chat messages a week", "20% more than pay-as-you-go", "Rollover lasts 90 days", "Refund of unused month", "Cancel anytime"],
     cta: "Choose Plus", href: "/checkout?plan=plus",
   },
   {
     name: "Max", sub: "For heavy daily use", amount: "$19", per: " / month",
-    blurb: "$23 of usage a month at API prices: $5.75 fresh each week, about 41.9M tokens.",
-    features: ["Everything in Plus", "900 chat messages a week", "21% more than pay-as-you-go", "Teams: write to us", "Cancel anytime"],
+    blurb: "$23 of usage a month at API prices: $5.75 fresh each week, about 88.6M tokens.",
+    features: ["Everything in Plus", "Up to $2.30 in any 5 hours", "900 chat messages a week", "21% more than pay-as-you-go", "Teams: write to us", "Cancel anytime"],
     cta: "Choose Max", href: "/checkout?plan=max",
   },
 ];
@@ -66,6 +66,7 @@ export const compare = {
   head: ["Lite", "Plus", "Max"],
   rows: [
     ["Weekly allowance", "$1.75", "$3.75", "$5.75"],
+    ["5-hour limit", "$0.70", "$1.50", "$2.30"],
     ["Monthly usage value, at API prices", "$7", "$15", "$23"],
     ["Included chat messages a week", "250", "600", "900"],
   ],
@@ -74,7 +75,7 @@ export const compare = {
     ["API keys and Work", "It works with every API key on your account, in any OpenAI-compatible app or agent, and in Work."],
     ["Money-back guarantee", "Not satisfied? Ask for the unused part of this month's plan back."],
   ],
-  note: "*Usage at API prices, as a fresh $1.75 (Lite), $3.75 (Plus) or $5.75 (Max) each week: about 12.8M, 27.3M or 41.9M tokens at a typical coding-agent mix. An included chat message carries up to the last 8,000 tokens of the conversation and replies with up to 1,000 tokens. Billed monthly. Cancel anytime.",
+  note: "*Usage at API prices, as a fresh $1.75 (Lite), $3.75 (Plus) or $5.75 (Max) each week, with up to $0.70, $1.50 or $2.30 of it in any five hours: about 27.0M, 57.8M or 88.6M tokens at a typical coding-agent mix. An included chat message carries up to the last 8,000 tokens of the conversation and replies with up to 1,000 tokens. Billed monthly. Cancel anytime.",
 };
 
 /** Pay-as-you-go list, USD per 1M tokens unless the row says otherwise. The API catalog (/api/catalog/public) must charge the same. */
