@@ -5,7 +5,7 @@ export type UseCase = { tool: string; kind: string; status: string; title: strin
 export const cases: UseCase[] = [
   {
     tool: "OpenCode · Pi", kind: "Coding agents", status: "Live", art: "terminal",
-    alt: "An isometric desk: a monitor runs opencode --agent tenvor-agent and asks Allow or Deny before an edit; the request passes an approval gate on a light trail to a GPU node serving chat-35b-moe, and cached input costs half the input price",
+    alt: "An isometric desk: a monitor runs opencode --agent tenvor-agent and asks Allow or Deny before an edit; the request passes an approval gate on a light trail to a GPU node serving tenvor-fast, and cached input costs half the input price",
     title: "A coding agent on open models, set up in one line",
     body: "Run OpenCode or Pi on Tenvor with one setup command. The tenvor-agent asks before every tool call, and follow-up turns can reuse cached input at half the input price.",
     href: "/docs/integrations/pi", link: "Read the Pi guide",

@@ -18,7 +18,7 @@ export const code: { id: string; label: string; file: string; lines: string[] }[
     ")",
     "ask = \"Summarise this support ticket in one line.\\n\\n\"",
     "reply = client.chat.completions.create(",
-    "  model=\"chat-35b-moe\",",
+    "  model=\"tenvor-fast\",",
     "  messages=[{\"role\": \"user\", \"content\": ask + ticket}],",
     ")",
   ] },
@@ -31,17 +31,19 @@ export const code: { id: string; label: string; file: string; lines: string[] }[
     "const ask =",
     "  \"Summarise this support ticket in one line.\\n\\n\";",
     "const reply = await client.chat.completions.create({",
-    "  model: \"chat-35b-moe\",",
+    "  model: \"tenvor-fast\",",
     "  messages: [{ role: \"user\", content: ask + ticket }],",
     "});",
   ] },
   { id: "curl", label: "curl", file: "change the base URL", lines: [
     "BASE=https://orchestrator.tenvor.io/v1",
+    "KEY=$(date +%s)-$RANDOM  # new for each request; reuse to retry",
     "curl $BASE/chat/completions \\",
     "  -H \"Authorization: Bearer $TENVOR_API_KEY\" \\",
     "  -H \"Content-Type: application/json\" \\",
+    "  -H \"Idempotency-Key: $KEY\" \\",
     "  -d '{",
-    "  \"model\": \"chat-35b-moe\",",
+    "  \"model\": \"tenvor-fast\",",
     "  \"messages\": [{\"role\": \"user\", \"content\":",
     "  \"Summarise this support ticket in one line.\\n\\n…\"}]",
     "}'",
@@ -96,8 +98,8 @@ export const tools = [
 ];
 
 export const model = {
-  title: "Live now: Qwen 3.6 35B.",
-  rows: [["API id", "chat-35b-moe"], ["Weights", "Open, Apache-2.0"], ["Context window", "65,536 tokens"], ["Next", "Qwen 4 27B, at launch"]],
+  title: "Live now: Tenvor Fast.",
+  rows: [["API id", "tenvor-fast"], ["Context window", "65,536 tokens"], ["Max output", "65,536 tokens"], ["Reasoning", "6 levels"]],
 };
 
 export const alpha = [
@@ -110,5 +112,5 @@ export const alpha = [
 export const steps = [
   { name: "Sign up", text: "New accounts start with $5 of free credit, valid for 14 days. No card needed." },
   { name: "Create an API key", text: "In the <a href=\"https://app.tenvor.io/console?view=keys\" target=\"_blank\" rel=\"noopener\">Console</a>. Keys look like <code>sk-dc-…</code>" },
-  { name: "Change your base URL", text: "Keep your SDK. The model id is <code>chat-35b-moe</code>" },
+  { name: "Change your base URL", text: "Keep your SDK. The model id is <code>tenvor-fast</code>" },
 ];

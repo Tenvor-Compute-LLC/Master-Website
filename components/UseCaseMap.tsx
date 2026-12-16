@@ -166,7 +166,7 @@ const GRID = Array.from({ length: N + 1 }, (_, i) => i);
 
 export default function UseCaseMap() {
   return (
-    <div className="ucmap reveal" role="img" aria-label="A coding agent at a desk asks Allow or Deny before each tool call; the request goes to the Tenvor API, which routes it to a GPU node serving chat-35b-moe, and the reply streams back token by token">
+    <div className="ucmap reveal" role="img" aria-label="A coding agent at a desk asks Allow or Deny before each tool call; the request goes to the Tenvor API, which routes it to a GPU node serving tenvor-fast, and the reply streams back token by token">
       <svg viewBox="-250 -45 500 345" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-still={(T * 0.94).toFixed(2)}>
         <defs>
           <radialGradient id="uc-pool"><stop offset="0" stopColor="#ff5a1f" stopOpacity=".28" /><stop offset="1" stopColor="#ff5a1f" stopOpacity="0" /></radialGradient>
@@ -195,7 +195,7 @@ export default function UseCaseMap() {
         <g className="drop" {...drop(3)}>
           <Sign at={[2.1, 7.9, 1.55]} label="TENVOR-AGENT" lift={1.5} />
           <Sign at={[6, 6, 1]} label="TENVOR API" hot lift={1.3} />
-          <Sign at={[9.4, 2.5, 4.4]} label="CHAT-35B-MOE" lift={1} />
+          <Sign at={[9.4, 2.5, 4.4]} label="TENVOR FAST" lift={1} />
         </g>
       </svg>
     </div>

@@ -115,7 +115,7 @@ const scenes: Record<Art, ReactNode> = {
     <path className="iso__ok" d={path([[77, 90, 15], [80, 90, 12], [85, 90, 19]])} />
     <Lbl s="tenvor-agent" p={[40, 26, 84]} />
     <Lbl s="asks before every tool call" p={[81, 84, 34]} c="is-on" />
-    <Lbl s="chat-35b-moe" p={[116, 37, 66]} />
+    <Lbl s="tenvor-fast" p={[116, 37, 66]} />
     <Lbl s="cached input half price" p={[80, 116, 6]} />
   </>,
 
@@ -145,7 +145,7 @@ const scenes: Record<Art, ReactNode> = {
   failover: <>
     <Trail d={path([[48, 70, 6], [70, 70, 6], [70, 23, 6], [96, 23, 6]])} c="iso__bad" />
     <Trail d={path([[70, 70, 6], [70, 111, 6], [96, 111, 6]])} t={1.1} />
-    <Laptop x={4} y={58} w={44} lines={[<><tspan key="a" className="a">POST </tspan>/v1/chat</>, "stream: true"]} />
+    <Laptop x={4} y={58} w={44} lines={[<><tspan key="a" className="a">POST </tspan>/v1/chat</>, "/completions", "stream: true"]} />
     <Node x={96} y={6} w={34} d={34} h={34} c="iso__dead" />
     <path className="iso__x" d={`M${P(108, 23, 60)}L${P(118, 23, 50)}M${P(108, 23, 50)}L${P(118, 23, 60)}`} />
     <Node x={96} y={94} w={34} d={34} h={34} />
@@ -159,7 +159,7 @@ const scenes: Record<Art, ReactNode> = {
   request: <>
     <Trail d={path([[50, 74, 6], [84, 74, 6], [84, 33, 6], [100, 33, 6]])} />
     <Trail d={path([[116, 56, 6], [116, 96, 6]])} t={1.4} />
-    <Laptop x={4} y={62} w={46} lines={[<><tspan key="a" className="a">POST </tspan>/v1/chat</>, "chat-35b-moe"]} />
+    <Laptop x={4} y={62} w={46} lines={[<><tspan key="a" className="a">POST </tspan>/v1/chat</>, "/completions", "tenvor-fast"]} />
     {([[60, 74], [74, 74], [84, 62], [84, 48], [94, 33]] as const).map(([x, y], i) => <g key={i} className="iso__step" style={at(i * 0.5)}>
       <Box x={x - 4.5} y={y - 4.5} z={6} w={9} d={9} h={2} />
       <text transform={onTop(x, y, 8)} textAnchor="middle" y="2">{i + 1}</text>
@@ -173,7 +173,7 @@ const scenes: Record<Art, ReactNode> = {
       <text y="29" className="a">$0.000134</text>
     </g>
     <Lbl s="5 steps" p={[78, 92, 6]} c="is-on" />
-    <Lbl s="chat-35b-moe" p={[116, 35, 62]} />
+    <Lbl s="tenvor-fast" p={[116, 35, 62]} />
     <Lbl s="receipt" p={[118, 110, 6]} />
   </>,
 
@@ -185,7 +185,7 @@ const scenes: Record<Art, ReactNode> = {
     <path className="iso__slot" d={path([[18, 64, 28], [80, 64, 28]])} />
     <Box x={19} y={63} z={28} w={60} d={1} h={84} c="iso__paper" />
     <g transform={onFace(23, 64, 108)} className="iso__txt iso__txt--ink">
-      <text className="b">Receipt</text><text x="53" textAnchor="end" className="s">chat-35b-moe</text>
+      <text className="b">Receipt</text><text x="53" textAnchor="end" className="s">tenvor-fast</text>
       {[["input 14", "$0.0000008"], ["cached 0", "$0.0000000"], ["output 9", "$0.0000032"], ["failed try", "$0.00"]].map(([k, c], i) =>
         <g key={k} className="iso__in" style={at(0.3 + i * 0.45)}><text y={12 + i * 9}>{k}</text><text x="53" y={12 + i * 9} textAnchor="end">{c}</text></g>)}
       <path className="iso__rule" d="M0 47.5H53" />

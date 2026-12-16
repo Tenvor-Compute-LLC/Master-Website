@@ -4,9 +4,9 @@ import PageEffects from "@/components/PageEffects";
 import Head from "@/components/Head";
 import ModelRoster from "@/components/ModelRoster";
 import Globe from "@/components/Globe";
-import { Arrow, Btn, Eyebrow, H2 } from "@/components/ui";
+import { Btn, Eyebrow, H2 } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
-import { abliterated, head, live, next, roadmap, use } from "@/content/models";
+import { head, live, more, use } from "@/content/models";
 
 export const metadata: Metadata = pageMeta("Models | Tenvor", "/models", head.intro);
 
@@ -49,38 +49,15 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="sec" aria-label="Coming next">
+        <section className="sec" id="more">
           <div className="wrap">
-            <Head num="03" eyebrow={`Next · ${next.status}`} title={`${next.name}.`} side={next.text} />
-            <div className="stats stats--4 reveal">{next.specs.map(([k, v, s], i) => <div key={k} style={{ "--i": i } as CSSProperties}><small className="mono">{k}</small><b>{v}</b><small className="mono">{s}</small><span className="bar"><span></span></span></div>)}</div>
-            <p className="pmore__note">{next.note}</p>
-          </div>
-        </section>
-
-        <section className="sec" id="roadmap">
-          <div className="wrap">
-            <Head num="04" eyebrow={roadmap.label} title={roadmap.title} side={roadmap.side} />
-            {/* bar length is total parameters against 1T; the solid part is parameters active per token */}
-            <div className="d-tbl d-tbl--fit rm reveal">
-              <table>
-                <thead><tr><th scope="col">Model</th><th scope="col"><span className="s-vh">Size to scale</span></th><th scope="col" className="rm__n">Total</th><th scope="col" className="rm__n">Active</th></tr></thead>
-                <tbody>
-                  {[{ name: live.name, maker: "Live today", total: 35, active: 3, live: true }, ...roadmap.models.map(m => ({ ...m, live: false }))].map((m, i) => (
-                    <tr key={m.name} className={m.live ? "rm__live" : undefined}>
-                      <th scope="row"><b>{m.name}</b><small>{m.live ? <><i className="dot"></i> {m.maker}</> : m.maker}</small></th>
-                      <td className="rm__bar" aria-hidden="true"><span style={{ "--t": m.total / 1000, "--a": m.active / m.total, "--i": i } as CSSProperties}><i></i></span></td>
-                      <td className="rm__n">{m.total >= 1000 ? "1T" : `${m.total}B`}</td>
-                      <td className="rm__n">{m.active}B</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mono rm__key">Bars to scale · solid part is active for each token</p>
-            <div className="plan rm__soon reveal">
-              <span className="tag mono">{abliterated.label}</span>
-              <div><h4>{abliterated.title}</h4><p>{abliterated.text}</p></div>
-              <a href="/legal/acceptable-use" className="link">Acceptable use <Arrow className="accent" /></a>
+            <Head num="03" eyebrow="More models" title="One key for the rest." side="Security, decisions, search, safety and speech. Prices are on the Pricing page." />
+            <div className="pmore reveal">
+              <div className="d-tbl d-tbl--fit"><table>
+                <thead><tr><th scope="col">Model</th><th scope="col">Use</th></tr></thead>
+                <tbody>{more.map(([n, id, u]) => <tr key={id}><th scope="row">{n} <code>{id}</code></th><td>{u}</td></tr>)}</tbody>
+              </table></div>
+              <p className="pmore__note"><a href="/pricing" className="link">See all prices</a></p>
             </div>
           </div>
         </section>
@@ -88,7 +65,7 @@ export default function Page() {
         <section className="sec band">
           <div className="wrap split chat">
             <div className="reveal">
-              <Eyebrow num="05">Use a model</Eyebrow>
+              <Eyebrow num="04">Use a model</Eyebrow>
               <H2>{use.title}</H2>
               <p className="lead">{use.text}</p>
               <div className="band__cta"><Btn href={CONSOLE} variant="accent">Get API key</Btn><Btn href="/docs/models-and-limits" variant="ghost">Models and limits</Btn></div>

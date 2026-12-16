@@ -22,13 +22,15 @@ that is not sensitive. Requests are never logged or kept.
    source code, URLs, screenshots and chat messages. A key can spend your
    balance.
 4. Point your OpenAI client at `https://orchestrator.tenvor.io/v1`, use the
-   model `chat-35b-moe`, and send one request:
+   model `tenvor-fast`, and send one request:
 
    ```bash
+   KEY=$(date +%s)-$RANDOM
    curl https://orchestrator.tenvor.io/v1/chat/completions \
      -H "Authorization: Bearer $TENVOR_API_KEY" \
      -H "Content-Type: application/json" \
-     -d '{"model": "chat-35b-moe", "messages": [{"role": "user", "content": "Say hello in one line."}]}'
+     -H "Idempotency-Key: $KEY" \
+     -d '{"model": "tenvor-fast", "messages": [{"role": "user", "content": "Say hello in one line."}]}'
    ```
 
    The curl sample is for a Bash shell: macOS, Linux or Git Bash. In Windows
@@ -55,7 +57,8 @@ that is not sensitive. Requests are never logged or kept.
   dropped connection by default, and with no `Idempotency-Key` each retry is a
   new request that is billed too. If you cannot stream, turn retries off
   (`max_retries=0` in Python, `maxRetries: 0` in Node).
-- Without an `Idempotency-Key`, each POST is a new, billable request.
+- Without an `Idempotency-Key`, each POST is a new, billable request. Use a new
+  key for each new request, and reuse it only to retry that exact request.
 
 ## If a request fails
 
