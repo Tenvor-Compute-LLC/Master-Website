@@ -2,8 +2,8 @@
 # Configure the current user's OpenCode; no sudo or global package installation.
 set -euo pipefail
 
-readonly tenvor_helper_url='https://tenvor.io/setup/opencode.py'
-readonly tenvor_helper_sha256='ae2d4f74bc90b3b7a5e4abfc715e3f341181d44b7213d97a801f1e1b7ad0f02d'
+readonly tenvor_helper_url='https://app.tenvor.io/setup/opencode.py'
+readonly tenvor_helper_sha256='6f22ca2247de44bc2301dcbf460aa047be92f0045f51a6c25be3387b95fe0015'
 
 if ! command -v python3 >/dev/null 2>&1 ||
    ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))'; then

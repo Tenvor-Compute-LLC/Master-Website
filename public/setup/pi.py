@@ -80,7 +80,7 @@ MODEL_REF = f"{PROVIDER_ID}/{MODEL_ID}"
 PI_MAX_REPLY_TOKENS = 16_384
 STATE_FILENAME = ".tenvor-pi-state.json"
 STATE_VERSION = 1
-CONSOLE_USAGE_URL = "https://tenvor.io/console?view=usage"
+CONSOLE_USAGE_URL = "https://app.tenvor.io/console?view=usage"
 
 # Tenvor's Pi extension for the session cache. Pi loads every .ts or .js file in
 # <agent folder>/extensions by itself (package-manager.ts collectAutoExtensionEntries), so nothing

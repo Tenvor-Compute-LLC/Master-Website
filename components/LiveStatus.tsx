@@ -5,7 +5,7 @@ import type { Monitor, Status } from "@/lib/uptime";
 const SLOTS = 60;
 const WORD = ["Down", "Up", "Pending", "Maintenance"];
 
-function overall(ms: Monitor[]): [string, string] {
+export function overall(ms: Monitor[]): [string, string] {
   if (!ms.length) return ["No monitors published yet", "pend"];
   const down = ms.filter(m => m.status === 0).length;
   if (down === ms.length) return ["Major outage", "down"];
@@ -29,8 +29,8 @@ export default function LiveStatus({ initial }: { initial: Status }) {
 
   if (st.state !== "ok") return (
     <div className="ls ls--wait reveal">
-      <p className="ls__head"><i className="ls__dot ls--pend"></i><b>{st.state === "unconfigured" ? "Live monitoring is being connected." : "The status monitor could not be reached."}</b></p>
-      <p className="ls__sub">{st.state === "unconfigured" ? "Service checks will appear here as soon as our monitors are online." : "This is a problem reaching our monitor, not a statement about the service. The page retries every minute."}</p>
+      <p className="ls__head"><i className="ls__dot ls--pend"></i><b>The status monitor could not be reached.</b></p>
+      <p className="ls__sub">This is a problem reaching our monitor, not a statement about the service. The page retries every minute.</p>
     </div>
   );
 
