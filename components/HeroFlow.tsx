@@ -81,12 +81,12 @@ export default function HeroFlow() {
         <div className="flow__col">
           {node("out", 0, <><rect x="6" y="6" width="12" height="12" rx="1.5" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></>, "Operator GPU", "NVIDIA · 10 GB+")}
           {node("out", 1, <><rect x="3" y="4" width="18" height="7" rx="1.5" /><rect x="3" y="13" width="18" height="7" rx="1.5" /><path d="M7 7.5h.01M7 16.5h.01" /></>, "Free node", "Sealed · no network")}
-          {node("out", 2, <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />, "Response", "Streamed · 35+ tok/s")}
+          {node("out", 2, <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />, "Response", "Streamed to your app")}
         </div>
       </div>
       <div className="flow__foot mono">
         <span><i className="dot"></i>{flowLogs[tick % 5]}</span>
-        <span className="flow__stats">Context <b>64K</b> · Tested <b>35+ tok/s</b> · Input <b>$0.06 / 1M</b></span>
+        <span className="flow__stats">Context <b>64K</b> · Input <b>$0.06 / 1M</b></span>
       </div>
     </div>
   );

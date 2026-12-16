@@ -25,6 +25,6 @@ export const cases: UseCase[] = [
     title: "Put an idle NVIDIA card to work on the network",
     body: "Tenvor Node tests your PC, then serves requests in a sealed container with no network. Pause it any time. Earnings accrue per token; payouts are not open yet.",
     href: "/operators", link: "See what a node needs",
-    kpis: [{ value: "10 GB+", label: "NVIDIA video memory" }, { value: "35+", label: "Tokens a second, tested" }, { value: "60 GB", label: "Free disk" }],
+    kpis: [{ value: "10 GB+", label: "NVIDIA video memory" }, { value: "35+", label: "Tokens a second to qualify" }, { value: "60 GB", label: "Free disk" }],
   },
 ];
