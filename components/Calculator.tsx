@@ -28,7 +28,7 @@ function Tween({ value, fmt, id, className }: { value: number; fmt: (v: number) 
 }
 
 /** Rented GPU vs Tenvor, per month: GPU hours × hourly price vs tokens × blended per-token price. */
-const P = 0.137; // USD per 1M tokens, blended from tenvor.io/pricing plan footnote
+const P = 0.065; // USD per 1M tokens, blended from tenvor.io/pricing plan footnote
 export default function Calculator() {
   const [g, setG] = useState(730), [r, setR] = useState(0.8), [t, setT] = useState(100);
   const now = g * r, tenvor = t * P;
