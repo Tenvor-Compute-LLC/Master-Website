@@ -7,6 +7,6 @@ export const clients: { name: string; logo?: string }[] = [
   ["n8n", "n8n"], ["Dify", "dify"], ["curl"],
 ].map(([name, file]) => ({ name, logo: file && `/logos/eco/${file}.svg` }));
 
-export const flowSteps = ["Routing to Tenvor Fast", "Matching a free node", "Launching sealed container", "Streaming back · 35+ tok/s", "Receipt · tokens, charge"];
+export const flowSteps = ["Routing to Tenvor Fast", "Matching a free node", "Launching sealed container", "Streaming back", "Receipt · tokens, charge"];
 
-export const flowLogs = ["14:02:11  job.queued  tenvor-fast", "14:02:14  job.routed  node=n17", "14:02:15  container.sealed  c9f2a", "14:02:17  stream.open  35+ tok/s", "14:02:20  job.done  receipt=itemised"];
+export const flowLogs = ["14:02:11  job.queued  tenvor-fast", "14:02:14  job.routed  node=n17", "14:02:15  container.sealed  c9f2a", "14:02:17  stream.open", "14:02:20  job.done  receipt=itemised"];
