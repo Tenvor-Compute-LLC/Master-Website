@@ -11,27 +11,27 @@
 
 ## Docs
 
-- [Documentation](https://tenvor.io/docs): from a new account to a first reply and its receipt
-- [Quickstart](https://tenvor.io/docs/quickstart): your first request
-- [Chat Completions API](https://tenvor.io/docs/api/chat-completions): request and response reference
-- [Models and limits](https://tenvor.io/docs/models-and-limits): models, context window, limits
-- [Billing and receipts](https://tenvor.io/docs/billing): what you pay for each request
-- [Troubleshooting](https://tenvor.io/docs/troubleshooting)
-- Integrations: [OpenCode](https://tenvor.io/docs/integrations/opencode), [Pi](https://tenvor.io/docs/integrations/pi), [JetBrains AI Assistant](https://tenvor.io/docs/integrations/jetbrains)
+- [Documentation](https://www.tenvor.io/docs): from a new account to a first reply and its receipt
+- [Quickstart](https://www.tenvor.io/docs/quickstart): your first request
+- [Chat Completions API](https://www.tenvor.io/docs/api/chat-completions): request and response reference
+- [Models and limits](https://www.tenvor.io/docs/models-and-limits): models, context window, limits
+- [Billing and receipts](https://www.tenvor.io/docs/billing): what you pay for each request
+- [Troubleshooting](https://www.tenvor.io/docs/troubleshooting)
+- Integrations: [OpenCode](https://www.tenvor.io/docs/integrations/opencode), [Pi](https://www.tenvor.io/docs/integrations/pi), [JetBrains AI Assistant](https://www.tenvor.io/docs/integrations/jetbrains)
 
 ## Product
 
-- [Pricing](https://tenvor.io/pricing)
-- [Models](https://tenvor.io/models)
-- [Build with Tenvor](https://tenvor.io/developers)
-- [Chat & Work](https://tenvor.io/chat)
-- [Run a node](https://tenvor.io/operators)
-- [Trust center](https://tenvor.io/trust): security controls and scope
-- [Status](https://tenvor.io/status)
+- [Pricing](https://www.tenvor.io/pricing)
+- [Models](https://www.tenvor.io/models)
+- [Build with Tenvor](https://www.tenvor.io/developers)
+- [Chat & Work](https://www.tenvor.io/chat)
+- [Run a node](https://www.tenvor.io/operators)
+- [Trust center](https://www.tenvor.io/trust): security controls and scope
+- [Status](https://www.tenvor.io/status)
 
 ## Legal
 
-- [Terms of Service](https://tenvor.io/legal/terms)
-- [Privacy Policy](https://tenvor.io/legal/privacy)
-- [Acceptable Use Policy](https://tenvor.io/legal/acceptable-use)
-- [Security Policy](https://tenvor.io/legal/security)
+- [Terms of Service](https://www.tenvor.io/legal/terms)
+- [Privacy Policy](https://www.tenvor.io/legal/privacy)
+- [Acceptable Use Policy](https://www.tenvor.io/legal/acceptable-use)
+- [Security Policy](https://www.tenvor.io/legal/security)
