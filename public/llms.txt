@@ -4,7 +4,7 @@
 
 - API: OpenAI-compatible. Change only the base URL and the key; the OpenAI SDKs, curl, JetBrains AI Assistant, OpenCode and Pi work.
 - Model today: Qwen 3.6 35B (`chat-35b-moe`), 64K context, tool calls, reasoning and streaming.
-- Pricing: $0.126 per million input tokens, $0.063 cached input, $0.81 per million output tokens. Minimum $0.000134 a request. If a node fails, you are not charged for that attempt. Stopping a request after processing begins or reaching your output limit can still incur a charge. Monthly plans (not open for purchase yet): Lite $6, Plus $12.50, Max $19.
+- Pricing: Tenvor Fast (tenvor-fast, Standard speed) $0.06 per million input tokens, $0.36 per million output tokens. Full list on the Pricing page. Minimum $0.000134 a request. If a node fails, you are not charged for that attempt. Stopping a request after processing begins or reaching your output limit can still incur a charge. Monthly plans (not open for purchase yet): Lite $6, Plus $12.50, Max $19.
 - Data: requests are never logged or kept; a request's files are erased when it finishes. The node operator can read the prompt, so keep sensitive data out during the alpha.
 - Operators: anyone invited can run a node on an NVIDIA GPU with 10 GB+ of video memory (Windows 11 or Linux).
 - Contact: support@tenvor.io. Security reports: security@tenvor.io.

@@ -946,6 +946,9 @@ a.tc-card:hover{border-color:rgba(255,90,31,.5);transform:translateY(-2px)}
 .pmore th[scope=row]{font-weight:500;color:var(--text)}
 .pmore td a{color:var(--text);border-bottom:1px solid var(--accent)}
 .pmore__note{color:var(--muted);font-size:14px;margin-top:14px;max-width:760px}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 20px}
+.rates td,.rates+.d-tbl td{color:var(--text);font-variant-numeric:tabular-nums}
+.pmore tbody th code{display:block;margin:2px 0 0;white-space:nowrap}
 .pmore__cols{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;margin-top:28px}
 .pmore__cols h3{color:#bdbdc0;font-weight:400;margin-bottom:12px}
 .pmore__cols li{color:var(--muted);padding:6px 0 6px 18px;position:relative;font-size:15px}
