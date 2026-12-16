@@ -1,8 +1,6 @@
-// Live status from a self-hosted Uptime Kuma public status page.
-// Defaults to status.tenvor.io; UPTIME_KUMA_URL and UPTIME_KUMA_SLUG override it.
-import { cacheLife } from "next/cache";
-
-// Uses Kuma's public, unauthenticated endpoints: /api/status-page/<slug> and /api/status-page/heartbeat/<slug>.
+// Live status from our public Uptime Kuma status page, read by the visitor's browser: Cloudflare's bot protection blocks our server.
+// A Cloudflare header rule allows only https://www.tenvor.io, so localhost and previews show "Live status unavailable."
+const SOURCE = "https://status.tenvor.io/api/status-page";
 
 export type Beat = { s: number; t: string; p: number | null }; // s: 0 down, 1 up, 2 pending, 3 maintenance
 export type Monitor = { id: number; name: string; status: number; uptime: number | null; beats: Beat[] };
@@ -24,12 +22,8 @@ async function get(url: string): Promise<unknown> {
 
 /** Reads and validates Kuma's JSON: it comes from another server, so nothing is trusted as-is. */
 export async function getStatus(): Promise<Status> {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 60, expire: 300 }); // refetched about once a minute, never served older than 5
-  const base = (process.env.UPTIME_KUMA_URL || "https://status.tenvor.io").replace(/\/+$/, ""), slug = process.env.UPTIME_KUMA_SLUG || "tenvor";
   try {
-    const s = encodeURIComponent(slug.toLowerCase());
-    const [page, hb] = (await Promise.all([get(`${base}/api/status-page/${s}`), get(`${base}/api/status-page/heartbeat/${s}`)])) as [
+    const [page, hb] = (await Promise.all([get(`${SOURCE}/tenvor`), get(`${SOURCE}/heartbeat/tenvor`)])) as [
       { publicGroupList?: unknown; incident?: unknown }, { heartbeatList?: Record<string, unknown>; uptimeList?: Record<string, unknown> }];
     const groups: Group[] = (Array.isArray(page.publicGroupList) ? page.publicGroupList : []).map((g: { name?: unknown; monitorList?: unknown }) => ({
       name: str(g.name, 80),

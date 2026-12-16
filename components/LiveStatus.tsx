@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type CSSProperties } from "react";
-import type { Monitor, Status } from "@/lib/uptime";
+import { getStatus, type Monitor, type Status } from "@/lib/uptime";
 
 const SLOTS = 60;
 const WORD = ["Down", "Up", "Pending", "Maintenance"];
@@ -17,17 +17,18 @@ export function overall(ms: Monitor[]): [string, string] {
 const cls = (s: number) => ["down", "up", "pend", "maint"][s] ?? "pend";
 const pct = (u: number | null) => (u === null ? "–" : `${(u * 100).toFixed(u >= 0.9999 ? 0 : 2)}%`);
 
-/** Live board fed by Uptime Kuma via /api/status; refreshes every minute while the tab is visible. */
-export default function LiveStatus({ initial }: { initial: Status }) {
-  const [st, setSt] = useState(initial);
+/** Live board fed by Uptime Kuma; refreshes every minute while the tab is visible. */
+export default function LiveStatus() {
+  const [st, setSt] = useState<Status>();
 
   useEffect(() => {
-    const tick = () => { if (document.visibilityState === "visible") fetch("/api/status").then(r => r.json()).then(setSt).catch(() => setSt({ state: "error" })); };
+    const tick = () => { if (document.visibilityState === "visible") getStatus().then(setSt); };
     tick();
     const id = window.setInterval(tick, 60_000);
     return () => clearInterval(id);
   }, []);
 
+  if (!st) return <div className="ls ls--wait reveal"><p className="ls__head"><i className="ls__dot ls--pend"></i><b>Checking live status…</b></p></div>;
   if (st.state !== "ok") return (
     <div className="ls ls--wait reveal">
       <p className="ls__head"><i className="ls__dot ls--pend"></i><b>Live status unavailable.</b></p>
