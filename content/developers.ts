@@ -4,7 +4,7 @@ export const CONSOLE = "https://app.tenvor.io";
 export const hero = {
   title: "One API call. Routed to the best machine.",
   lead: "An OpenAI-compatible API for open models. Change the base URL and keep your SDK. You pay per token (roughly, pieces of words) and get an itemised receipt for every request.",
-  start: "Live now. No card needed. $0.25 of free credit to start.",
+  start: "Live now. No card needed. $5 of free credit, valid for 14 days.",
   note: "Here ticket is the text of a support ticket.",
 };
 
@@ -108,7 +108,7 @@ export const alpha = [
 ];
 
 export const steps = [
-  { name: "Sign up", text: "New accounts start with $0.25 of free credit. No card needed." },
+  { name: "Sign up", text: "New accounts start with $5 of free credit, valid for 14 days. No card needed." },
   { name: "Create an API key", text: "In the <a href=\"https://app.tenvor.io/console?view=keys\" target=\"_blank\" rel=\"noopener\">Console</a>. Keys look like <code>sk-dc-…</code>" },
   { name: "Change your base URL", text: "Keep your SDK. The model id is <code>chat-35b-moe</code>" },
 ];

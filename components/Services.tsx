@@ -6,7 +6,7 @@ export default function Services() {
     <section className="sec" id="services">
       <div className="wrap">
         <Head num="01" h1 eyebrow="Products" title="One GPU network, six ways to use it."
-          side="Start with a free API key and $0.25 of credit. No card needed, no subscription."
+          side="Start with a free API key and $5 of free credit, valid for 14 days. No card needed, no subscription."
           cta={{ href: "https://app.tenvor.io/console?view=keys", label: "Get an API key" }} />
         <div className="svc">
           {services.map((s, i) => (

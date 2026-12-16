@@ -3,7 +3,7 @@ export const CONSOLE = "https://app.tenvor.io";
 
 export const hero = {
   title: "Chat that can do the work.",
-  start: "Live now. No card needed. $0.25 of free credit to start.",
+  start: "Live now. No card needed. $5 of free credit, valid for 14 days.",
 };
 
 /** The sample conversation the source shows as a picture (described in its caption). */
@@ -24,7 +24,7 @@ export const modes = {
 };
 
 export const cost = {
-  text: "Monthly plans and card payments are not open yet. On a plan, chat comes with its own weekly messages. New accounts start with $0.25.",
+  text: "Monthly plans and card payments are not open yet. On a plan, chat comes with its own weekly messages. New accounts start with $5 of free credit, valid for 14 days.",
   rows: [
     ["A short message", "about $0.0001"],
     ["A web search", "about $0.007"],

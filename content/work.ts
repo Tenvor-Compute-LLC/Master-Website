@@ -17,7 +17,7 @@ export const cases: UseCase[] = [
     title: "A chat app that rides out a dropped node",
     body: "Point the OpenAI SDK you already use at Tenvor's base URL. Streaming, tools and reasoning work, and if a node fails before it replies, a free node may retry it once.",
     href: "/docs/api/chat-completions", link: "Read the API reference",
-    kpis: [{ value: "$0.06", label: "Input per 1M tokens" }, { value: "$0.00", label: "Failed requests billed" }, { value: "$0.25", label: "Free credit, no card" }],
+    kpis: [{ value: "$0.06", label: "Input per 1M tokens" }, { value: "$0.00", label: "Failed requests billed" }, { value: "$5", label: "Free credit, 14 days" }],
   },
   {
     tool: "Tenvor Node", kind: "Run a node", status: "Invite only", art: "node",
