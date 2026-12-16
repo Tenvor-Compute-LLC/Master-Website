@@ -63,7 +63,7 @@ export const response = {
   json: [
     "{",
     "  \"id\": \"chatcmpl-…\",",
-    "  \"model\": \"chat-35b-moe\",",
+    "  \"model\": \"tenvor-fast\",",
     "  \"choices\": [{ \"message\": {",
     "    \"role\": \"assistant\",",
     "    \"content\": \"Customer was charged twice for one order and wants the second payment refunded.\"",
