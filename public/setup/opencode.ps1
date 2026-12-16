@@ -2,9 +2,9 @@
 # It installs nothing: if OpenCode is missing, it says how to install the tested release, and stops.
 #
 # In PowerShell or Windows Terminal (it asks for your key at a hidden prompt):
-#   irm https://tenvor.io/setup/opencode.ps1 | iex
+#   irm https://app.tenvor.io/setup/opencode.ps1 | iex
 # With an option, such as --remove or --rotate-key:
-#   & ([scriptblock]::Create((irm https://tenvor.io/setup/opencode.ps1))) --remove
+#   & ([scriptblock]::Create((irm https://app.tenvor.io/setup/opencode.ps1))) --remove
 # Saved as a file, it runs the same way:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\tenvor-opencode.ps1 --remove
 #
@@ -15,8 +15,8 @@
   Set-StrictMode -Version 2
   $ErrorActionPreference = 'Stop'
 
-  $TenvorHelperUrl = 'https://tenvor.io/setup/opencode.py'
-  $TenvorHelperSha256 = 'ae2d4f74bc90b3b7a5e4abfc715e3f341181d44b7213d97a801f1e1b7ad0f02d'
+  $TenvorHelperUrl = 'https://app.tenvor.io/setup/opencode.py'
+  $TenvorHelperSha256 = '6f22ca2247de44bc2301dcbf460aa047be92f0045f51a6c25be3387b95fe0015'
   $MinimumPython = '3.10'
 
   # A stop with a message for you. It is thrown, so it ends this script block and not your PowerShell session.
@@ -31,7 +31,7 @@
       Stop-Setup 'Tenvor setup needs Windows PowerShell 5.1 or PowerShell 7. Update PowerShell, then run this command again.'
     }
     if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
-      Stop-Setup 'This launcher is for Windows. On Linux and macOS, use https://tenvor.io/setup/opencode.sh instead.'
+      Stop-Setup 'This launcher is for Windows. On Linux and macOS, use https://app.tenvor.io/setup/opencode.sh instead.'
     }
 
     # curl.exe from the Windows folder, never one found in the current folder.
@@ -100,7 +100,7 @@
     if ($bytes.Length -gt 1048576 -or $actual -ne $TenvorHelperSha256) {
       Stop-Setup ("Tenvor setup: downloaded helper failed SHA-256 verification; nothing was configured. " +
         "If you saved this launcher a while ago it may be out of date, because the helper it checks for " +
-        "has been replaced. Run the setup command again instead: irm https://tenvor.io/setup/opencode.ps1 | iex")
+        "has been replaced. Run the setup command again instead: irm https://app.tenvor.io/setup/opencode.ps1 | iex")
     }
 
     # Credentials are prompted for by Python with echo disabled, never passed as arguments. -I keeps PYTHONPATH,

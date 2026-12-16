@@ -88,7 +88,7 @@ a key into a message, an issue or a screenshot.
 
 To remove Pi's local Tenvor setup, run `bash tenvor-pi.sh --remove`. To remove
 OpenCode's, run `bash tenvor-opencode.sh --remove`.
-On Windows, run `& ([scriptblock]::Create((irm https://tenvor.io/setup/pi.ps1))) --remove`
+On Windows, run `& ([scriptblock]::Create((irm https://app.tenvor.io/setup/pi.ps1))) --remove`
 in PowerShell, or `tenvor-pi.cmd --remove` in Command Prompt; for OpenCode, the
 same with `opencode` in place of `pi`.
 That does not revoke the key on Tenvor. Use the Console for that.
