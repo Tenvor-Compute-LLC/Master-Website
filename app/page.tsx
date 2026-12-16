@@ -18,7 +18,7 @@ const homeLd = {
     {
       "@type": "Service", name: "Tenvor open-model API", serviceType: "OpenAI-compatible LLM inference API",
       provider: { "@id": `${SITE}/#org` }, url: SITE, areaServed: "Worldwide",
-      description: "One OpenAI-compatible API for open models, served by distributed GPUs in sealed containers. Pay per token; every new account gets $0.25 of free credit.",
+      description: "One OpenAI-compatible API for open models, served by distributed GPUs in sealed containers. Pay per token; every new account gets $5 of free credit, valid for 14 days.",
       offers: monthly.map(p => ({ "@type": "Offer", name: p.name, price: p.amount.replace(/[^0-9.]/g, ""), priceCurrency: "USD", description: p.blurb, url: `${SITE}/pricing` })),
     },
   ],
@@ -37,7 +37,7 @@ export default function Home() {
         <Projects />
         <Integrations />
         <Testimonials />
-        <CtaBand num="06" eyebrow="Pricing" title="Pay monthly or per token." text="New accounts start with $0.25 of free credit; failed requests cost $0."
+        <CtaBand num="06" eyebrow="Pricing" title="Pay monthly or per token." text="New accounts start with $5 of free credit, valid for 14 days; failed requests cost $0."
           primary={{ href: "/pricing", label: "See pricing" }} secondary={{ href: "/products", label: "Explore products" }} />
       </main>
       <Footer />

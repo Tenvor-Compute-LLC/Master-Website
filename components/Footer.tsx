@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="foot__top">
           <div className="reveal">
             <H2>Run open models on idle GPUs.</H2>
-            <p className="lead">Get an API key and $0.25 of free credit. No card needed. Questions? Write to support@tenvor.io.</p>
+            <p className="lead">Get an API key and $5 of free credit, valid for 14 days. No card needed. Questions? Write to support@tenvor.io.</p>
             <div className="foot__pay">
               <div className="foot__cards" role="group" aria-label="We accept">
                 <img src="/img/pay/visa.svg" alt="Visa" width={44} height={28} />
