@@ -20,19 +20,19 @@ export const monthly: Plan[] = [
   {
     name: "Lite", sub: "For trying it out", amount: "$6", per: " / month",
     blurb: "44 credits per weekly window. 20% of unused credits roll over.",
-    features: ["Up to $0.70 in any 5 hours", "Four windows per billing month", "All API keys, Chat and Work", "Rollover lasts 90 days", "Cancel anytime"],
+    features: ["Four windows per billing month", "All API keys, Chat and Work", "Rollover lasts 90 days", "Cancel anytime"],
     cta: "Choose Lite", href: "/checkout?plan=lite",
   },
   {
     name: "Plus", tag: "Recommended", sub: "For everyday use", amount: "$18", per: " / month", hot: true,
     blurb: "132 credits per weekly window. 40% of unused credits roll over.",
-    features: ["Up to $1.50 in any 5 hours", "Four windows per billing month", "All API keys, Chat and Work", "Rollover lasts 90 days", "Refund of unused month", "Cancel anytime"],
+    features: ["Four windows per billing month", "All API keys, Chat and Work", "Rollover lasts 90 days", "Refund of unused month", "Cancel anytime"],
     cta: "Choose Plus", href: "/checkout?plan=plus",
   },
   {
     name: "Max", sub: "For heavy daily use", amount: "$60", per: " / month",
     blurb: "440 credits per weekly window. 60% of unused credits roll over.",
-    features: ["Up to $2.30 in any 5 hours", "Four windows per billing month", "All API keys, Chat and Work", "Rollover lasts 90 days", "Teams: write to us", "Cancel anytime"],
+    features: ["Four windows per billing month", "All API keys, Chat and Work", "Rollover lasts 90 days", "Teams: write to us", "Cancel anytime"],
     cta: "Choose Max", href: "/checkout?plan=max",
   },
 ];
@@ -68,7 +68,6 @@ export const compare = {
   head: ["Lite", "Plus", "Max"],
   rows: [
     ["Weekly allowance", "44 credits", "132 credits", "440 credits"],
-    ["5-hour limit", "$0.70", "$1.50", "$2.30"],
     ["Monthly price", "$6", "$18", "$60"],
     ["Unused credits that roll over", "20%", "40%", "60%"],
   ],
