@@ -2,6 +2,8 @@
 
 > Tenvor is an open-model cloud: one OpenAI-compatible API for open models, served by GPUs in PCs around the world. Each request runs in a sealed container (no network, rootless, read-only model files). Operated by Tenvor Compute LLC.
 
+Updated 17 December 2026 for generation 78. This file replaces earlier descriptions of Tenvor's models, prices and limits.
+
 - Free ($0). No card required. The one-time $5 signup offer covers Chat, Work and the API once per verified email. Unused credit expires 14 days after signup. Check the console for your balance. Free and trial users can create an API key after reverification.
 - OpenAI SDK base URL `https://orchestrator.tenvor.io/v1`. Send direct requests to `POST /v1/chat/completions`. Generate one `Idempotency-Key` per new request and reuse it on retry.
 - Tenvor Fast (`tenvor-fast`) supports tools, reasoning and streaming. Chat Completions shares 128K (131,072 tokens) between input and output. At most 131,071 input tokens with reasoning off, and up to 65,536 output tokens within that window.
