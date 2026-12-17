@@ -29,12 +29,13 @@ export default function FAQ() {
         <div className="reveal">
           <Eyebrow num="02">FAQ</Eyebrow>
           <H2>Questions, answered.</H2>
-          <p className="lead">Not answered here? The Trust page lists every known limit of the alpha, or write to support@tenvor.io.</p>
+          {/* Cloudflare masks emails in the HTML, so these texts can differ from what React expects. */}
+          <p className="lead" suppressHydrationWarning>Not answered here? The Trust page lists every known limit of the alpha, or write to support@tenvor.io.</p>
           <Btn href="mailto:support@tenvor.io" variant="ghost">Ask us anything</Btn>
         </div>
         <div className="faq reveal">
           {faqs.map(f => (
-            <details key={f.q}><summary onClick={toggle}>{f.q}<svg><use href="#i-plus" /></svg></summary><p>{f.a}{f.href && <Link href={f.href} className="link" aria-label={`Read more: ${f.q}`}>Read more <Arrow className="accent" /></Link>}</p></details>
+            <details key={f.q}><summary onClick={toggle}>{f.q}<svg><use href="#i-plus" /></svg></summary><p><span suppressHydrationWarning>{f.a}</span>{f.href && <Link href={f.href} className="link" aria-label={`Read more: ${f.q}`}>Read more <Arrow className="accent" /></Link>}</p></details>
           ))}
         </div>
       </div>

@@ -37,9 +37,9 @@ export default function Calculator() {
   return (
     <div className="calc reveal">
       <Eyebrow>Cost of a rented GPU</Eyebrow>
-      <label>GPU hours you pay for / month <output id="o-gpu">{g + " h"}</output><input type="range" id="gpu" min="10" max="2920" step="10" value={g} onChange={e => setG(+e.target.value)} /></label>
-      <label>Price per GPU-hour <output id="o-rate">{"$" + r.toFixed(2)}</output><input type="range" id="rate" min="0.4" max="5" step="0.05" value={r} onChange={e => setR(+e.target.value)} /></label>
-      <label>Tokens served / month <output id="o-tokens">{num(t) + "M"}</output><input type="range" id="tokens" min="1" max="1000" value={t} onChange={e => setT(+e.target.value)} /></label>
+      <label>GPU hours you pay for / month <output id="o-gpu">{g + " h"}</output><input type="range" id="gpu" aria-label="GPU hours you pay for per month" min="10" max="2920" step="10" value={g} onChange={e => setG(+e.target.value)} /></label>
+      <label>Price per GPU-hour <output id="o-rate">{"$" + r.toFixed(2)}</output><input type="range" id="rate" aria-label="Price per GPU-hour in US dollars" min="0.4" max="5" step="0.05" value={r} onChange={e => setR(+e.target.value)} /></label>
+      <label>Tokens served / month <output id="o-tokens">{num(t) + "M"}</output><input type="range" id="tokens" aria-label="Tokens served per month, in millions" min="1" max="1000" value={t} onChange={e => setT(+e.target.value)} /></label>
       <div className="calc__res">
         <div><small className="mono" style={{ whiteSpace: "nowrap" }}>Rented GPU / month</small><Tween id="r-now" value={now} fmt={money} /></div>
         <div><small className="mono" style={{ whiteSpace: "nowrap" }}>Saved / month</small><Tween id="r-money" className="accent" value={Math.max(0, now - tenvor)} fmt={money} /></div>
