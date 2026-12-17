@@ -10,13 +10,13 @@ export default function Footer() {
             <H2>Run open models on idle GPUs.</H2>
             <p className="lead">Get an API key and $5 of free credit, valid for 14 days. No card needed. Questions? Write to support@tenvor.io.</p>
             <div className="foot__pay">
-              <div className="foot__cards" role="group" aria-label="We accept">
+              <div className="foot__cards" role="group" aria-label="Card payments unavailable">
                 <img src="/img/pay/visa.svg" alt="Visa" width={44} height={28} />
                 <img src="/img/pay/mastercard.svg" alt="Mastercard" width={44} height={28} />
                 <img src="/img/pay/discover.svg" alt="Discover" width={44} height={28} />
                 <img src="/img/pay/amex.svg" alt="American Express" width={44} height={28} />
               </div>
-              <p>Card payments are processed securely by Stripe. Tenvor never sees or stores your card number.</p>
+              <p>Purchases unavailable. Stripe will process card payments when they open.</p>
             </div>
           </div>
           <div className="foot__cols reveal">

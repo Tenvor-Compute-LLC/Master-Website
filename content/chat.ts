@@ -12,7 +12,7 @@ export const sample = {
   model: "Tenvor Fast",
   reply: "A graphics card is the part of a computer that draws the picture. It does lots of small sums at the same time. An AI needs the same kind of sums, so a PC with a good graphics card can run one.",
   receipt: [["charge", "$0.000134"], ["prompt", "1,224 tokens"], ["completion", "52 tokens"]],
-  note: "You pay per token (roughly, pieces of words): about 7,400 replies like this for $1.",
+  note: "You pay per token, with a minimum charge per request.",
 };
 
 export const modes = {
@@ -24,7 +24,7 @@ export const modes = {
 };
 
 export const cost = {
-  text: "Monthly plans and card payments are not open yet. On a plan, chat comes with its own weekly messages. New accounts start with $5 of free credit, valid for 14 days.",
+  text: "Monthly plans and card payments are not open yet. Chat uses the plan’s weekly credits. New accounts start with $5 of free credit, valid for 14 days.",
   rows: [
     ["A short message", "about $0.0001"],
     ["A web search", "about $0.007"],

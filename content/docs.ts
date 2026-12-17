@@ -104,7 +104,7 @@ export const alpha = {
   points: [
     "Capacity is limited, and there is no uptime or latency SLA.",
     "Your request runs in a sealed container with no internet access. That is sandboxing, not encryption: requests are not yet cryptographically protected on the node that runs them. Use Tenvor for work that is not sensitive.",
-    "If a request fails on a node before any output is sent, Tenvor may retry it once on another node, if one is free. You are not charged for the attempt that failed. If a request fails on a node after output has started, you are not charged and it is not retried. A request that you cancel, or that stops at your own output limit, can be charged for its input and the output it generated. Requests are never logged or kept. A request's content and files are erased when it finishes.",
+    "If a request fails on a node before any output is sent, Tenvor may retry it once on another node, if one is free. You are not charged for the attempt that failed. If a request fails on a node after output has started, you are not charged and it is not retried. A request that you cancel, or that stops at your own output limit, can be charged for its input and the output it generated. For standard API requests, Tenvor keeps prompts and results for 60 seconds after the job ends, or 30 days if you opt in for that key. Other features have separate retention periods.",
   ],
   links: [
     { href: "/trust", label: "Trust page" },

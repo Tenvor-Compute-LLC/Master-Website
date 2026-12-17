@@ -3,9 +3,9 @@
 import type { SitePage } from "./types";
 
 export const plans = {
-  lite: { name: "Lite", price: "$6", week: "$1.75", five: "$0.70", tokens: "27.0M", month: "$7.00", msgs: "250", more: "16%" },
-  plus: { name: "Plus", price: "$12.50", week: "$3.75", five: "$1.50", tokens: "57.8M", month: "$15.00", msgs: "600", more: "20%" },
-  max: { name: "Max", price: "$19", week: "$5.75", five: "$2.30", tokens: "88.6M", month: "$23.00", msgs: "900", more: "21%" },
+  lite: { name: "Lite", price: "$6", week: "44 credits", five: "$0.70", rollover: "20%" },
+  plus: { name: "Plus", price: "$18", week: "132 credits", five: "$1.50", rollover: "40%" },
+  max: { name: "Max", price: "$60", week: "440 credits", five: "$2.30", rollover: "60%" },
 };
 export type PlanId = keyof typeof plans;
 export const isPlan = (p: unknown): p is PlanId => typeof p === "string" && Object.hasOwn(plans, p);
@@ -21,7 +21,7 @@ export function checkoutPage(id: PlanId): SitePage {
     metaTitle: "Checkout",
     kicker: "Checkout",
     title: "Review your plan.",
-    intro: "Choose a plan and see exactly what it includes: the price, the allowance each week, how the weeks and the rollover work, and when it renews. Card payments are not open yet.",
+    intro: "Purchases unavailable. Compare monthly prices, weekly allowances and rollover before subscriptions open.",
     toc: [],
     html: `<div class="s-ck">
 <section class="s-card" aria-labelledby="ck-sum"><h2 id="ck-sum">Order summary</h2>
@@ -29,33 +29,33 @@ export function checkoutPage(id: PlanId): SitePage {
 <dl>
 <div><dt>Plan</dt><dd>${p.name}</dd></div>
 <div><dt>Price</dt><dd>${p.price} a month</dd></div>
-<div><dt>Allowance each week</dt><dd>${p.week} of usage<span>(≈ ${p.tokens} tokens*)</span></dd></div>
+<div><dt>Weekly allowance</dt><dd>${p.week}<span>per window</span></dd></div>
 <div><dt>5-hour limit</dt><dd>${p.five} of that allowance</dd></div>
-<div><dt>Each month, at API prices</dt><dd>${p.month}</dd></div>
-<div><dt>Included chat messages</dt><dd>${p.msgs} a week*</dd></div>
+<div><dt>Windows per month</dt><dd>4</dd></div>
+<div><dt>Rollover</dt><dd>${p.rollover} of unused credits</dd></div>
 </dl>
-<p><b>${p.more} more usage than pay-as-you-go</b></p>
-<small>*Usage at API prices, as a fresh $1.75 (Lite), $3.75 (Plus) or $5.75 (Max) each week, with up to $0.70, $1.50 or $2.30 of it in any five hours: about 27.0M, 57.8M or 88.6M tokens at a typical coding-agent mix. An included chat message carries up to the last 8,000 tokens of the conversation and replies with up to 1,000 tokens.</small>
+<p><b>Top-up credits</b></p>
+<small>When purchases open, a $10 top-up will add 250 credits.</small>
 <ul>
-<li>Your billing month is split into four equal parts. Each one starts with a fresh ${p.week}, and you can see exactly when the next one starts, in your own time zone. You can use up to ${p.five} of it in any five hours. After that, usage takes rollover credit, then credit you have bought, until the five hours free up.</li>
-<li>When a week ends, half of what you did not use is added to your account as rollover credit. Rollover credit expires 90 days after it is added and has no cash value.</li>
+<li>Each billing month has four equal windows of about a week each. Each starts with ${p.week}. You can use up to ${p.five} of the allowance in any five hours.</li>
+<li>At the end of a window, ${p.rollover} of unused credits roll over. They expire 90 days after the window ends and have no cash value.</li>
 <li>Your allowance covers every API key on your account, so it works in any app or coding agent that takes an OpenAI-compatible API, and in Work. Usage takes the week's allowance first, then rollover credit, then credit you have bought.</li>
-<li>${p.name} includes ${p.msgs} chat messages a week with Tenvor Fast in Chat &amp; Work, and they do not use your allowance. After those, chat uses the allowance, like everything else.</li>
+<li>Chat messages draw on the allowance from the first message.</li>
 </ul>
 <dl>
 <div><dt>Renews</dt><dd>every month, on the day you start<span>until you cancel</span></dd></div>
-<div><dt>Total today</dt><dd><b>${p.price}</b></dd></div>
+<div><dt>Total today</dt><dd><b>No charge</b></dd></div>
 </dl>
 <p><label><input type="checkbox" disabled> I agree to the <a href="/legal/terms">Terms</a> and the <a href="/legal/service-credits">refund policy</a>, and I understand the plan renews every month until I cancel.</label></p>
-<p><b>Card payments are not open yet.</b></p>
+<p><b>Purchases unavailable</b></p>
 <p><b>Alpha money-back guarantee.</b> If you are not satisfied, ask for a refund of the unused part of this month's plan, returned to the card you paid with. <a href="/legal/service-credits">Details</a></p>
 </section>
 <section class="s-card" aria-labelledby="ck-pay"><h2 id="ck-pay">Payment</h2>
-<p><b>Card payments are not open yet.</b> When they are, you pay here, on Stripe's secure payment form, and your plan starts as soon as the payment is confirmed.</p>
+<p><b>Purchases unavailable.</b> Clerk will manage subscriptions when purchases open.</p>
 <div class="s-row"><a class="s-btn s-btn--accent" href="${console_}">Sign up</a><a class="s-btn" href="${console_}">Sign in</a></div>
 <p><a href="/pricing">Back to the plans</a></p>
-<p class="s-k">We accept</p>
-<small>Card payments are processed by Stripe. You enter your card details on Stripe's secure payment form, and Tenvor never sees or stores your card number. Visa, Mastercard, Discover and American Express are accepted.</small>
+<p class="s-k">Card payments</p>
+<small>Stripe will process card payments. Tenvor does not receive your full card number.</small>
 </section>
 </div>`,
   };

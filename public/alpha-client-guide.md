@@ -9,7 +9,8 @@ Tenvor is in alpha. Capacity is limited, and
 there is no uptime or latency SLA. Your request runs in a sealed container with
 no internet access. That is sandboxing, not encryption: requests are not yet
 cryptographically protected on the node that runs them. Use Tenvor for work
-that is not sensitive. Requests are never logged or kept.
+that is not sensitive. For standard API requests, Tenvor keeps prompts and results for 60 seconds after the job ends, or 30 days if you opt in for that key. Other features have separate retention periods.
+See https://www.tenvor.io/legal/privacy for details.
 
 ## First request
 
