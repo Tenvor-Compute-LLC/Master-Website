@@ -11,7 +11,7 @@ export default function CtaBand({ num, eyebrow, title, text, primary, secondary 
       <div className="wrap band__in reveal">
         <div><Eyebrow num={num}>{eyebrow}</Eyebrow><H2>{title}</H2></div>
         <div className="head__side">
-          <p>{text}</p>
+          <p suppressHydrationWarning>{text}</p>
           <div className="band__cta"><Btn href={primary.href} variant="accent">{primary.label}</Btn><Btn href={secondary.href} variant="ghost">{secondary.label}</Btn></div>
         </div>
       </div>

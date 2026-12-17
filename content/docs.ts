@@ -126,5 +126,5 @@ export const alpha = {
   ] as NavLink[],
 };
 
-export const reviewNote: Rich = ["Content checked 2026-10-19. ", { href: "/models", text: "Live limits" }, " and ", { href: "/pricing", text: "prices" }, " can change."];
+export const reviewNote: Rich = ["Content checked 2026-12-17. ", { href: "/models", text: "Live limits" }, " and ", { href: "/pricing", text: "prices" }, " can change."];
 export const next = { href: "/docs/quickstart", label: "First request" };

@@ -46,7 +46,7 @@ Same API key and base URL as chat. Minimum $0.000002 per billable request.
 
 - Purchases unavailable. Monthly plan previews list Lite at $6 for 44 credits per weekly window, Plus at $18 for 132 and Max at $60 for 440. Unused credits roll over at 20% for Lite, 40% for Plus and 60% for Max. When purchases open, a $10 top-up will add 250 credits.
 - Data: Nodes keep no request log. Tenvor temporarily stores requests and results for processing, quality checks and recovery. The node operator can read your prompt, so keep sensitive data out. See https://www.tenvor.io/legal/privacy for retention periods.
-- Operators: by invitation on Windows 11 or Linux. Small models start at 6 GB NVIDIA VRAM and 10 GB free disk, depending on the pack. Fast chat needs about 35 GB free disk. Tenvor Node checks the machine before downloading weights and waits if no workload qualifies.
+- Operators: by invitation on Windows 10, 11 or Linux. Windows nodes serve only Fast chat for now. Small models start at 6 GB NVIDIA VRAM and 10 GB free disk, depending on the pack. Fast chat needs about 35 GB free disk. Tenvor Node checks the machine before downloading weights and waits if no workload qualifies.
 - Contact: support@tenvor.io. Security reports: security@tenvor.io.
 
 ## Docs
