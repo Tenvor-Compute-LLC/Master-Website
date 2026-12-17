@@ -64,7 +64,7 @@ export default function DevConsole() {
         {cur.lines.map((l, i) => <span key={`${cur.id}${i}`} className={`dev__ln${i < lines ? " on" : ""}`}>{hl(l)}{i === lines - 1 && lines < cur.lines.length && <span className="chat__caret"></span>}{"\n"}</span>)}
       </code></pre>
       <div className="dev__out">
-        <p className="mono dev__st"><span className={`dev__ok${ok ? " on" : ""}`}><i className="dot"></i>200 OK</span><span>Receipt</span></p>
+        <p className="mono dev__st"><span className={`dev__ok${ok ? " on" : ""}`}><i className="dot"></i>200 OK</span><span>Standard receipt</span></p>
         <table className="mono dev__rc"><caption className="s-vh">The receipt for this response, in dollars</caption><tbody>
           {receipt.map(([a, b, c, d], i) => <tr key={a} className={i < rows ? "on" : undefined}><th scope="row">{a}</th><td>{b}</td><td className="dev__rate">{c}</td><td>{i < rows ? money(d) : d}</td></tr>)}
         </tbody></table>

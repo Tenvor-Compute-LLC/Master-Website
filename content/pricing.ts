@@ -39,15 +39,15 @@ export const monthly: Plan[] = [
 
 export const payg: Plan[] = [
   {
-    name: "Free start", sub: "New accounts", amount: "$5", per: " free credit",
-    blurb: "Every new account gets free credit to try the API, Chat and Work. No card needed.",
-    features: ["Given once, at sign-up", "Valid for 14 days", "One per email address", "No card needed", "One API key for API and Work", "Chat message about $0.0001", "Spend cap $0.10 per Work task", "Failed node attempts billed $0"],
-    cta: "Get API key", href: consoleHref,
+    name: "Free", sub: "Signup offer · where available", amount: "$0",
+    blurb: "Start with $5 in free credit. No card required.",
+    features: ["Credit expires 14 days after signup.", "One trial per verified email", "Check your balance in the console", "Use in Chat, Work and the API", "Create an API key during the trial", "Failed node attempts are free."],
+    cta: "Start free", href: consoleHref,
   },
   {
-    name: "Pay per token", tag: "Prepaid", sub: "Purchases unavailable", amount: "$0.06", per: " / 1M in", hot: true,
-    blurb: "Tenvor Fast, Standard speed. Output $0.36 per 1M tokens. Minimum $0.000134 a request.",
-    features: ["$10 top-up for 250 credits", "Tenvor Fast, 65,536-token context", "OpenAI-compatible API", "A receipt on every request", "Web search about $0.007", "Work sandbox $0.000046 a second"],
+    name: "Pay per token", tag: "Gen 78 pricing", sub: "Purchases unavailable", amount: "$0.06", per: " / 1M in", hot: true,
+    blurb: "Fast Standard costs $0.03 per million cached input tokens and $0.36 per million output tokens. The minimum is $0.000134 per billable request.",
+    features: ["$10 top-up for 250 credits when available", "Tenvor Fast, 128K context", "OpenAI-compatible API", "Itemised receipts", "Web search about $0.007", "Work sandbox $0.000046 a second"],
     cta: "Get API key", href: consoleHref,
   },
   {
@@ -82,26 +82,26 @@ export const compare = {
 /** Pay-as-you-go list, USD per 1M tokens unless the row says otherwise. The API catalog (/api/catalog/public) must charge the same. */
 export const tiered = [
   { name: "Tenvor Fast", id: "tenvor-fast", rows: [["Standard", "$0.06", "$0.36"], ["Priority", "$0.072", "$0.432"], ["Ultrafast", "$0.084", "$0.504"]] },
-  { name: "Tenvor Cyber", id: "tenvor-cyber", rows: [["Standard", "$0.072", "$0.432"], ["Priority", "$0.0864", "$0.5184"], ["Ultrafast", "$0.1008", "$0.6048"]] },
+  { name: "Tenvor Fast Cyber · Invite-only preview", id: "tenvor-fast-cyber", rows: [["Standard", "$0.072", "$0.432"], ["Priority", "$0.0864", "$0.5184"], ["Ultrafast", "$0.1008", "$0.6048"]] },
 ];
 export const specialist = [
-  ["Decisions 2B", "tenvordecisions-2b", "$0.844 in · $0.211 out"],
-  ["Decisions 4B", "tenvordecisions-4b", "$0.1055 in · $0.422 out"],
-  ["Embeddings", "tenvor-embeddings", "$0.01"],
-  ["Reranker", "tenvor-reranker-v2-m3", "$0.11"],
-  ["Guard 0.6B", "tenvorguard-0.6b", "$0.0422"],
-  ["Guard 4B", "tenvorguard-4b", "$0.422"],
-  ["Kokoro speech", "kokoro-82m", "$2.495 per 1M characters"],
+  ["Embed", "tenvor-embed", "$0.01"],
+  ["Rerank", "tenvor-rerank", "$0.11 per 1M pair tokens"],
+  ["Guard Flash 0.6B", "tenvor-guard-flash", "$0.0422"],
+  ["Guard 4B", "tenvor-guard", "$0.422"],
+  ["Classify Flash 2B", "tenvor-classify-flash", "$0.0844 input"],
+  ["Classify 4B", "tenvor-classify", "$0.1055 input"],
+  ["Voice · Kokoro", "tenvor-voice", "$2.495 per 1M characters"],
 ];
 
 export const charging = [
-  "Each Tenvor Fast request at Standard speed is charged for its tokens or the minimum of $0.000134, whichever is larger.",
-  "Cached input is input the serving node can reuse from an earlier request, such as the repeated start of a conversation. It costs half the input price when a request asks for reuse and the node can reuse it.",
-  "If a request fails on a node before any output is sent, Tenvor may retry it once on another node, if one is free. You are not charged for the attempt that failed. If a request fails on a node after output has started, you are not charged and it is not retried.",
-  "A request that you cancel, or that stops at your own output limit, can be charged for its input and the output it generated.",
+  "Fast Standard costs at least $0.000134 per billable request. Its short-context decode benchmark is 50 tokens/s.",
+  "Fast Standard cached input costs $0.03 per million tokens when the node reuses a requested prefix.",
+  "Failed node attempts are free. Tenvor can retry on another available node at no extra cost if the first node drops before replying.",
+  "Stopping a request or reaching the output limit may incur a charge. Check Usage for the final amount.",
 ];
 
 export const example = {
   rows: [["5,000 tokens in", "$0.00030"], ["1,000 tokens out", "$0.00036"], ["Charged", "$0.00066"], ["× 10,000 a month", "$6.60"]],
-  note: "An estimate for Tenvor Fast at Standard speed. The receipt for each request is the charge.",
+  note: "Fast Standard · $0.000134 minimum per billable request. Check Usage for the final amount.",
 };

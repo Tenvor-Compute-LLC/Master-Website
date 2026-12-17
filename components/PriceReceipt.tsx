@@ -10,8 +10,8 @@ export default function PriceReceipt() {
   const ref = useRef<HTMLDivElement>(null);
   const e = useTick(ref, END);
   return (
-    <div ref={ref} className="prc reveal" aria-label="Example request, estimated cost">
-      <p className="mono prc__k">Example request</p>
+    <div ref={ref} className="prc reveal" aria-label="Fast Standard example request, estimated cost">
+      <p className="mono prc__k">Fast Standard example</p>
       <ol className="prc__rows">
         {example.rows.map(([k, v], i) => {
           const on = e >= i * 800;

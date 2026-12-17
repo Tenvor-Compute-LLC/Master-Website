@@ -7,7 +7,7 @@ export default function Journal() {
     <section className="sec" id="journal">
       <div className="wrap">
         <Head num="02" eyebrow="Guides" title="From a new key to your first reply."
-          side="Step-by-step guides from the Tenvor docs. Start free, no card needed."
+          side="Follow the Quickstart, connect a coding agent or read a Fast Standard receipt."
           cta={{ href: "/docs", label: "Read the docs" }} />
         <div className="grid3">
           {posts.map(p => (

@@ -27,11 +27,13 @@ function Tween({ value, fmt, id, className }: { value: number; fmt: (v: number) 
   return <strong ref={el} id={id} className={className}>{initial}</strong>;
 }
 
-/** Rented GPU vs Tenvor, per month: GPU hours × hourly price vs tokens × blended per-token price. */
-const P = 0.065; // USD per 1M tokens, blended from tenvor.io/pricing plan footnote
+// Gen 78 Qwen 4, Fast Standard. The minimum applies to each request.
+const input = 4000, output = 1000;
+const requestUSD = Math.max(0.000134, (input * 0.06 + output * 0.36) / 1_000_000);
+const perMillionUSD = requestUSD * 1_000_000 / (input + output);
 export default function Calculator() {
   const [g, setG] = useState(730), [r, setR] = useState(0.8), [t, setT] = useState(100);
-  const now = g * r, tenvor = t * P;
+  const now = g * r, tenvor = t * perMillionUSD;
   return (
     <div className="calc reveal">
       <Eyebrow>Cost of a rented GPU</Eyebrow>
@@ -42,8 +44,8 @@ export default function Calculator() {
         <div><small className="mono" style={{ whiteSpace: "nowrap" }}>Rented GPU / month</small><Tween id="r-now" value={now} fmt={money} /></div>
         <div><small className="mono" style={{ whiteSpace: "nowrap" }}>Saved / month</small><Tween id="r-money" className="accent" value={Math.max(0, now - tenvor)} fmt={money} /></div>
       </div>
-      <p className="calc__note">With Tenvor: about <b id="r-tenvor">{cents(tenvor)}</b> a month, billed per token, not per idle hour.<br /><small>Alpha: shared capacity, no uptime SLA yet.</small></p>
-      <Btn href="#contact" variant="accent" block>Start free, no card</Btn>
+      <p className="calc__note">Gen 78 Qwen 4 · Fast Standard · about <b id="r-tenvor">{cents(tenvor)}</b> a month.<br /><small>Assumes 4,000 uncached input and 1,000 output tokens per request, with a $0.000134 minimum. Shared capacity, no uptime SLA.</small></p>
+      <Btn href="https://app.tenvor.io/console?view=keys" variant="accent" block>Start free, no card</Btn>
     </div>
   );
 }

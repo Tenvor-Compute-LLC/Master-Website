@@ -11,7 +11,7 @@ import { head, live, more, use } from "@/content/models";
 export const metadata: Metadata = pageMeta("Models | Tenvor", "/models", head.intro);
 
 const CONSOLE = "https://app.tenvor.io/console?view=keys";
-/** Strings green, comments grey: enough colour for a six-line sample. */
+/** Strings green, comments grey: syntax highlighting for the Python sample. */
 const py = (l: string) => l.startsWith("#") ? <span className="d-c">{l}</span>
   : l.split(/("[^"]*")/).map((p, i) => i % 2 ? <span key={i} className="d-s">{p}</span> : p);
 
@@ -44,18 +44,18 @@ export default function Page() {
                 <ul className="tags">{live.tags.map(t => <li key={t}><span className="mono">{t}</span></li>)}</ul>
                 <dl className="mdl__rows">{live.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               </div>
-              <div className="plan reveal"><h4>Served by idle GPUs</h4><Globe /></div>
+              <div className="plan reveal"><h4>Speed tiers</h4><p>Tenvor Fast offers Standard, Priority, and Ultrafast. Ultrafast targets 500 tokens per second when qualifying capacity is available.</p><Globe /></div>
             </div>
           </div>
         </section>
 
         <section className="sec" id="more">
           <div className="wrap">
-            <Head num="03" eyebrow="More models" title="The rest of the list." side="Security, decisions, search, safety and speech. Prices are on the Pricing page." />
+            <Head num="03" eyebrow="Utility models and previews" title="Search, safety, classification and speech." side="Choose a model by capability. Fast Cyber requires an invitation for your account." />
             <div className="pmore reveal">
               <div className="d-tbl d-tbl--fit"><table>
-                <thead><tr><th scope="col">Model</th><th scope="col">Use</th></tr></thead>
-                <tbody>{more.map(([n, id, u]) => <tr key={id}><th scope="row">{n} <code>{id}</code></th><td>{u}</td></tr>)}</tbody>
+                <thead><tr><th scope="col">Model and request ID</th><th scope="col">Use and route</th></tr></thead>
+                <tbody>{more.map(([name, id, use, route, variant]) => <tr key={id}><th scope="row">{name}<br /><code>{id}</code>{variant && <><br /><code>{variant}</code></>}</th><td>{use}{route && <><br /><code>POST {route}</code></>}</td></tr>)}</tbody>
               </table></div>
               <p className="pmore__note"><a href="/pricing" className="link">See all prices</a></p>
             </div>

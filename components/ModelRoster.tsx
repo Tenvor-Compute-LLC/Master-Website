@@ -49,7 +49,7 @@ export default function ModelRoster() {
           <p className="mono ros__meta">{u}</p>
         </div>
       ))}
-      <a href="#more" className="mono ros__road">+{more.length - 2} more models</a>
+      <a href="#more" className="mono ros__road">See all models and variants</a>
     </div>
   );
 }

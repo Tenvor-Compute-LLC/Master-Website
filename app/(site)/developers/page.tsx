@@ -30,7 +30,7 @@ export default function Page() {
             </div>
             <div>
               <DevConsole />
-              <p className="mono dev__note"><span className="tag mono">Sample</span> Here <code>ticket</code> is the text of a support ticket.</p>
+              <p className="mono dev__note"><span className="tag mono">Sample</span> {hero.note}</p>
             </div>
           </div>
         </section>

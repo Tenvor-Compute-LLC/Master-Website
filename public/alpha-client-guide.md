@@ -14,16 +14,17 @@ See https://www.tenvor.io/legal/privacy for details.
 
 ## First request
 
-1. Sign up on https://www.tenvor.io. No card is needed, and a new account starts
-   with $5 of free credit, valid for 14 days. It is given once per email address.
+1. Sign up on https://www.tenvor.io. No card required. The one-time $5 trial
+   offer covers Chat, Work and the API once per verified email. Unused credit
+   expires 14 days after signup. Check your balance in the console.
 2. In the Console (https://app.tenvor.io/console?view=keys), open API keys and create a key.
    It starts with `sk-dc-`. It is shown once, and Tenvor cannot show it again.
-   Tenvor may ask you to verify it is you again first.
+   Free and trial accounts can create keys after identity reverification.
 3. Put the key in an environment variable named `TENVOR_API_KEY`. Keep it out of
    source code, URLs, screenshots and chat messages. A key can spend your
    balance.
 4. Point your OpenAI client at `https://orchestrator.tenvor.io/v1`, use the
-   model `tenvor-fast`, and send one request:
+   model `tenvor-fast`, and send one request to `POST /v1/chat/completions`.
 
    ```bash
    KEY=$(date +%s)-$RANDOM
@@ -46,12 +47,17 @@ See https://www.tenvor.io/legal/privacy for details.
 
 - The model, its limits and the prices are on https://www.tenvor.io/models and
   https://www.tenvor.io/pricing. They change, so check them there.
-- If a request fails on a node before any output is sent, Tenvor may retry it
-  once on another node, if one is free. You are not charged for the attempt that
-  failed. If a request fails on a node after output has started, you are not
-  charged and it is not retried. A request that you cancel, or that stops at
-  your own output limit, can be charged for its input and the output it
-  generated.
+- Fast has a 128K (131,072-token) context window. With reasoning off, input
+  can reach 131,071 tokens. Output is limited to 65,536 tokens or the space left.
+- Gen 78 pricing for Fast Standard is $0.06 per million input tokens, $0.03 cached
+  and $0.36 per million output tokens. Minimum $0.000134 per billable request.
+- Priority and Ultrafast need free qualifying capacity. Premium requests default
+  to the highest available lower tier if needed. Set
+  `tenvor_service_tier_fallback: "none"` to refuse fallback.
+- Failed node attempts are free. Tenvor can retry on another available node at
+  no extra cost if the first node drops before replying.
+- Stopping a request or reaching the output limit may incur a charge.
+  Check Usage for the final amount.
 - Prefer streaming for long replies. Without streaming, the server waits up to
   4,100 seconds for the result and then allows 10 seconds to write it. A broken
   connection does not prove failure or no charge. The official OpenAI SDKs retry a
@@ -74,6 +80,7 @@ https://www.tenvor.io/docs/troubleshooting. The common ones:
 - 401 `invalid_api_key`: the key is wrong, revoked or disabled.
 - 402 `insufficient_quota`: the available balance cannot cover the request.
   Check the Billing page of the Console.
+- 429 `service_tier_unavailable` means the requested tier is unavailable and fallback is disabled. Nothing was charged.
 - 429 `rate_limit_error`: wait for the `Retry-After` seconds.
 - 503 `stream_unavailable`: Tenvor could not take the request just now. A 503
   does not show whether a charge was made: check the Usage page.

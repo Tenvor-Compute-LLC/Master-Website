@@ -3,7 +3,7 @@ import "./globals.css";
 import { SITE, ld } from "@/lib/seo";
 
 const title = "Tenvor | The open-model network";
-const description = "One orchestration layer for open models, running across distributed GPUs in sealed containers. Start free with no card.";
+const description = "Run open models across distributed GPUs in sealed containers. The $5 signup offer lasts 14 days with no card required.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? SITE),

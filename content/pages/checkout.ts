@@ -51,7 +51,8 @@ export function checkoutPage(id: PlanId): SitePage {
 </section>
 <section class="s-card" aria-labelledby="ck-pay"><h2 id="ck-pay">Payment</h2>
 <p><b>Purchases unavailable.</b> Clerk will manage subscriptions when purchases open.</p>
-<div class="s-row"><a class="s-btn s-btn--accent" href="${console_}">Sign up</a><a class="s-btn" href="${console_}">Sign in</a></div>
+<p>Start free, no card required. The $5 trial offer expires 14 days after signup.</p>
+<div class="s-row"><a class="s-btn s-btn--accent" href="${console_}">Start free</a><a class="s-btn" href="${console_}">Sign in</a></div>
 <p><a href="/pricing">Back to the plans</a></p>
 <p class="s-k">Card payments</p>
 <small>Stripe will process card payments. Tenvor does not receive your full card number.</small>

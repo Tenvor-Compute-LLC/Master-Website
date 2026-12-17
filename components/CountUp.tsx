@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { clamp, useTick } from "@/components/useTick";
 
-/** A figure such as "$0.06" or "10 GB+" that counts up from zero once, the first time it is seen; the text is final before JS and with reduced motion. */
+/** A figure such as "$0.06" or "6 GB+" that counts up from zero once, the first time it is seen; the text is final before JS and with reduced motion. */
 export default function CountUp({ value, ms = 1200 }: { value: string; ms?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const e = useTick(ref, ms);

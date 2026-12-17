@@ -18,8 +18,8 @@ const homeLd = {
     {
       "@type": "Service", name: "Tenvor open-model API", serviceType: "OpenAI-compatible LLM inference API",
       provider: { "@id": `${SITE}/#org` }, url: SITE, areaServed: "Worldwide",
-      description: "One OpenAI-compatible API for open models, served by distributed GPUs in sealed containers. Pay per token; every new account gets $5 of free credit, valid for 14 days.",
-      offers: monthly.map(p => ({ "@type": "Offer", name: p.name, price: p.amount.replace(/[^0-9.]/g, ""), priceCurrency: "USD", description: p.blurb, url: `${SITE}/pricing` })),
+      description: "One OpenAI-compatible API for open models, served by distributed GPUs in sealed containers. The one-time $5 trial offer requires no card and expires 14 days after signup.",
+      offers: monthly.map(p => ({ "@type": "Offer", name: p.name, availability: "https://schema.org/OutOfStock", price: p.amount.replace(/[^0-9.]/g, ""), priceCurrency: "USD", description: "Purchases unavailable. " + p.blurb, url: `${SITE}/pricing` })),
     },
   ],
 };
@@ -37,7 +37,7 @@ export default function Home() {
         <Projects />
         <Integrations />
         <Testimonials />
-        <CtaBand num="06" eyebrow="Pricing" title="Plans and token pricing." text="New accounts start with $5 of free credit, valid for 14 days. You won’t pay for failed node attempts."
+        <CtaBand num="06" eyebrow="Pricing" title="Plans and token pricing." text="The $5 trial offer expires 14 days after signup. Failed node attempts are free."
           primary={{ href: "/pricing", label: "See pricing" }} secondary={{ href: "/products", label: "Explore products" }} />
       </main>
       <Footer />
