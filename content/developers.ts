@@ -92,7 +92,7 @@ export const price = {
 };
 
 export const works = {
-  yes: ["Chat completions", "Embeddings (Gen 78)", "Audio (text-to-speech, Gen 78)", "System, user and assistant messages", "Streaming", "Function tools, run by your code", "<code>temperature</code>, <code>top_p</code>, <code>stop</code>, <code>max_tokens</code>", "Idempotency keys", "Usage and charge for every request", "Fetch a result again by its id", "JSON mode, structured output and sampler controls", "<code>reasoning_effort</code> thinking levels, with the thinking returned as <code>reasoning_content</code>"],
+  yes: ["Chat completions", "Embeddings", "Rerank", "Moderations", "Classifications", "Audio (text-to-speech)", "System, user and assistant messages", "Streaming", "Function tools, run by your code", "<code>temperature</code>, <code>top_p</code>, <code>stop</code>, <code>max_tokens</code>", "Idempotency keys", "Usage and charge for every request", "Fetch a result again by its id", "JSON mode, structured output and sampler controls", "<code>reasoning_effort</code> thinking levels, with the thinking returned as <code>reasoning_content</code>"],
   no: ["Image input"],
   note: "A request that uses a control or an input Tenvor does not support is rejected with an error. Accepted fields with no effect are named in X-Tenvor-Ignored-Parameters.",
 };

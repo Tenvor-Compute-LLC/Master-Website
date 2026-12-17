@@ -84,19 +84,36 @@ export const tiered = [
   { name: "Tenvor Fast", id: "tenvor-fast", rows: [["Standard", "$0.06", "$0.36"], ["Priority", "$0.072", "$0.432"], ["Ultrafast", "$0.084", "$0.504"]] },
   { name: "Tenvor Fast Cyber · Invite-only preview", id: "tenvor-fast-cyber", rows: [["Standard", "$0.072", "$0.432"], ["Priority", "$0.0864", "$0.5184"], ["Ultrafast", "$0.1008", "$0.6048"]] },
 ];
+export const smallModelMinimum = "$0.000002";
+export const smallModelRates = {
+  "tenvor-embed": "$0.01 per 1M tokens",
+  "tenvor-rerank": "$0.11 per 1M pair tokens",
+  "tenvor-guard-flash": "$0.0422 per 1M tokens",
+  "tenvor-guard": "$0.422 per 1M tokens",
+  "tenvor-classify-flash": "$0.0844 per 1M tokens",
+  "tenvor-classify": "$0.1055 per 1M tokens",
+  "tenvor-voice": "$2.495 per 1M characters",
+};
+
+function smallModel(name: string, id: keyof typeof smallModelRates) {
+  return [name, id, smallModelRates[id]];
+}
+
 export const specialist = [
-  ["Embed", "tenvor-embed", "$0.01"],
-  ["Rerank", "tenvor-rerank", "$0.11 per 1M pair tokens"],
-  ["Guard Flash 0.6B", "tenvor-guard-flash", "$0.0422"],
-  ["Guard 4B", "tenvor-guard", "$0.422"],
-  ["Classify Flash 2B", "tenvor-classify-flash", "$0.0844 input"],
-  ["Classify 4B", "tenvor-classify", "$0.1055 input"],
-  ["Voice · Kokoro", "tenvor-voice", "$2.495 per 1M characters"],
+  smallModel("Embed", "tenvor-embed"),
+  smallModel("Rerank", "tenvor-rerank"),
+  smallModel("Guard Flash 0.6B", "tenvor-guard-flash"),
+  smallModel("Guard 4B · Capacity-limited", "tenvor-guard"),
+  smallModel("Classify Flash 2B", "tenvor-classify-flash"),
+  smallModel("Classify 4B · Capacity-limited", "tenvor-classify"),
+  smallModel("Voice", "tenvor-voice"),
 ];
 
 export const charging = [
   "Fast Standard costs at least $0.000134 per billable request. Its short-context decode benchmark is 50 tokens/s.",
   "Fast Standard cached input costs $0.03 per million tokens when the node reuses a requested prefix.",
+  `Small models have a ${smallModelMinimum} minimum per billable request.`,
+  "Use Flash for moderation and classification. The larger 4B variants may return 503 model_unavailable at no charge.",
   "Failed node attempts are free. Tenvor can retry on another available node at no extra cost if the first node drops before replying.",
   "Stopping a request or reaching the output limit may incur a charge. Check Usage for the final amount.",
 ];
