@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type KeyboardEvent } from "react";
-import { charging, compare, contactHref, example, pricingTabs, specialist, tiered } from "@/content/pricing";
+import { charging, compare, contactHref, example, plansOpen, pricingTabs, specialist, tiered } from "@/content/pricing";
 import "@/app/styles/anim-docs.css";
 import Head from "./Head";
 import PriceReceipt from "./PriceReceipt";
@@ -24,7 +24,7 @@ export default function Pricing() {
   return (
     <section className="sec" id="pricing">
       <div className="wrap">
-        <Head num="01" h1 eyebrow="Pricing" title="Pay monthly or per token." side="Pick a monthly plan, or pay as you go. New accounts start with $5 of free credit, valid for 14 days; failed requests cost $0." />
+        <Head num="01" h1 eyebrow="Pricing" title="Plans and token pricing." side="The $5 trial offer lasts 14 days from signup, no card required. Plan and top-up purchases are unavailable." />
         <div className="ptabs mono" role="tablist" aria-label="Pricing options" onKeyDown={onKey}>
           {pricingTabs.map((t, i) => (
             <button key={t.id} ref={el => { tabRefs.current[i] = el; }} type="button" role="tab" id={`ptab-${t.id}`}
@@ -40,7 +40,9 @@ export default function Pricing() {
               <p className="amt">{p.amount}{p.per && <small className="mono">{p.per}</small>}</p>
               <p>{p.blurb}</p>
               <ul>{p.features.map(f => <li key={f}><svg aria-hidden="true"><use href="#i-check" /></svg>{f}</li>)}</ul>
-              <Btn href={p.href} variant={p.hot ? "accent" : "ghost"} block>{p.cta}</Btn>
+              {cur.id === "monthly" && !plansOpen
+                ? <p className="mono sub">Purchases unavailable</p>
+                : <Btn href={p.href} variant={p.hot ? "accent" : "ghost"} block>{p.cta}</Btn>}
             </div>
           ))}
         </div>
@@ -58,7 +60,7 @@ export default function Pricing() {
           </details>
         ) : (
           <div className="pmore pmore--open">
-            <h3>Only pay for what you use.</h3>
+            <h3>Gen 78 pricing</h3>
             <p className="pmore__note">Prices per 1 million tokens, unless noted.</p>
             <div className="rates">{tiered.map(m => (
               <div className="d-tbl d-tbl--fit" key={m.id}><table>
@@ -68,7 +70,7 @@ export default function Pricing() {
               </table></div>
             ))}</div>
             <div className="d-tbl d-tbl--fit"><table>
-              <caption>Decisions, search, safety and speech</caption>
+              <caption>Search, safety, classification and speech</caption>
               <thead><tr><th>Model</th><th>Price</th></tr></thead>
               <tbody>{specialist.map(([k, id, v]) => <tr key={id}><th scope="row">{k} <code>{id}</code></th><td>{v}</td></tr>)}</tbody>
             </table></div>

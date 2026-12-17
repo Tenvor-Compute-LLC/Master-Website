@@ -14,38 +14,40 @@ export type Plan = {
 export const contactHref = "mailto:support@tenvor.io?subject=Tenvor%20team%20or%20enterprise%20pricing";
 const consoleHref = "https://app.tenvor.io/console?view=keys";
 
+export const plansOpen = false;
+
 export const monthly: Plan[] = [
   {
     name: "Lite", sub: "For trying it out", amount: "$6", per: " / month",
-    blurb: "$7 of usage a month at API prices: $1.75 fresh each week, about 27.0M tokens.",
-    features: ["Up to $0.70 in any 5 hours", "250 chat messages a week", "16% more than pay-as-you-go", "Every API key and Work", "Half of unused rolls over", "Cancel anytime"],
+    blurb: "44 credits per weekly window. 20% of unused credits roll over.",
+    features: ["Four windows per billing month", "All API keys, Chat and Work", "Rollover lasts 90 days", "Cancel anytime"],
     cta: "Choose Lite", href: "/checkout?plan=lite",
   },
   {
-    name: "Plus", tag: "Recommended", sub: "For everyday use", amount: "$12.50", per: " / month", hot: true,
-    blurb: "$15 of usage a month at API prices: $3.75 fresh each week, about 57.8M tokens.",
-    features: ["Everything in Lite", "Up to $1.50 in any 5 hours", "600 chat messages a week", "20% more than pay-as-you-go", "Rollover lasts 90 days", "Refund of unused month", "Cancel anytime"],
+    name: "Plus", tag: "Recommended", sub: "For everyday use", amount: "$18", per: " / month", hot: true,
+    blurb: "132 credits per weekly window. 40% of unused credits roll over.",
+    features: ["Four windows per billing month", "All API keys, Chat and Work", "Rollover lasts 90 days", "Refund of unused month", "Cancel anytime"],
     cta: "Choose Plus", href: "/checkout?plan=plus",
   },
   {
-    name: "Max", sub: "For heavy daily use", amount: "$19", per: " / month",
-    blurb: "$23 of usage a month at API prices: $5.75 fresh each week, about 88.6M tokens.",
-    features: ["Everything in Plus", "Up to $2.30 in any 5 hours", "900 chat messages a week", "21% more than pay-as-you-go", "Teams: write to us", "Cancel anytime"],
+    name: "Max", sub: "For heavy daily use", amount: "$60", per: " / month",
+    blurb: "440 credits per weekly window. 60% of unused credits roll over.",
+    features: ["Four windows per billing month", "All API keys, Chat and Work", "Rollover lasts 90 days", "Teams: write to us", "Cancel anytime"],
     cta: "Choose Max", href: "/checkout?plan=max",
   },
 ];
 
 export const payg: Plan[] = [
   {
-    name: "Free start", sub: "New accounts", amount: "$5", per: " free credit",
-    blurb: "Every new account gets free credit to try the API, Chat and Work. No card needed.",
-    features: ["Given once, at sign-up", "Valid for 14 days", "One per email address", "No card needed", "One API key for API and Work", "Chat message about $0.0001", "Spend cap $0.10 per Work task", "Failed requests billed $0"],
-    cta: "Get API key", href: consoleHref,
+    name: "Free", sub: "Signup offer · where available", amount: "$0",
+    blurb: "Start with $5 in free credit. No card required.",
+    features: ["Credit expires 14 days after signup.", "One trial per verified email", "Check your balance in the console", "Use in Chat, Work and the API", "Create an API key during the trial", "Failed node attempts are free."],
+    cta: "Start free", href: consoleHref,
   },
   {
-    name: "Pay per token", tag: "Live now", sub: "Prepaid credit", amount: "$0.06", per: " / 1M in", hot: true,
-    blurb: "Tenvor Fast, Standard speed. Output $0.36 per 1M tokens. Minimum $0.000134 a request.",
-    features: ["Tenvor Fast, 65,536-token context", "OpenAI-compatible API", "A receipt on every request", "Web search about $0.007", "Work sandbox $0.000046 a second"],
+    name: "Pay per token", tag: "Gen 78 pricing", sub: "Purchases unavailable", amount: "$0.06", per: " / 1M in", hot: true,
+    blurb: "Fast Standard costs $0.03 per million cached input tokens and $0.36 per million output tokens. The minimum is $0.000134 per billable request.",
+    features: ["$10 top-up for 250 credits when available", "Tenvor Fast, 128K context", "OpenAI-compatible API", "Itemised receipts", "Web search about $0.007", "Work sandbox $0.000046 a second"],
     cta: "Get API key", href: consoleHref,
   },
   {
@@ -65,42 +67,41 @@ export const pricingTabs = [
 export const compare = {
   head: ["Lite", "Plus", "Max"],
   rows: [
-    ["Weekly allowance", "$1.75", "$3.75", "$5.75"],
-    ["5-hour limit", "$0.70", "$1.50", "$2.30"],
-    ["Monthly usage value, at API prices", "$7", "$15", "$23"],
-    ["Included chat messages a week", "250", "600", "900"],
+    ["Weekly allowance", "44 credits", "132 credits", "440 credits"],
+    ["Monthly price", "$6", "$18", "$60"],
+    ["Unused credits that roll over", "20%", "40%", "60%"],
   ],
   wide: [
-    ["Rollover", "Half of what you do not use each week rolls over as credit, for 90 days."],
+    ["Rollover", "Rollover credits expire 90 days after the weekly window ends."],
     ["API keys and Work", "It works with every API key on your account, in any OpenAI-compatible app or agent, and in Work."],
     ["Money-back guarantee", "Not satisfied? Ask for the unused part of this month's plan back."],
   ],
-  note: "*Usage at API prices, as a fresh $1.75 (Lite), $3.75 (Plus) or $5.75 (Max) each week, with up to $0.70, $1.50 or $2.30 of it in any five hours: about 27.0M, 57.8M or 88.6M tokens at a typical coding-agent mix. An included chat message carries up to the last 8,000 tokens of the conversation and replies with up to 1,000 tokens. Billed monthly. Cancel anytime.",
+  note: "Each billing month has four equal windows of about a week each. Chat uses the same allowance. When purchases open, a $10 top-up will add 250 credits.",
 };
 
 /** Pay-as-you-go list, USD per 1M tokens unless the row says otherwise. The API catalog (/api/catalog/public) must charge the same. */
 export const tiered = [
   { name: "Tenvor Fast", id: "tenvor-fast", rows: [["Standard", "$0.06", "$0.36"], ["Priority", "$0.072", "$0.432"], ["Ultrafast", "$0.084", "$0.504"]] },
-  { name: "Tenvor Cyber", id: "tenvor-cyber", rows: [["Standard", "$0.072", "$0.432"], ["Priority", "$0.0864", "$0.5184"], ["Ultrafast", "$0.1008", "$0.6048"]] },
+  { name: "Tenvor Fast Cyber · Invite-only preview", id: "tenvor-fast-cyber", rows: [["Standard", "$0.072", "$0.432"], ["Priority", "$0.0864", "$0.5184"], ["Ultrafast", "$0.1008", "$0.6048"]] },
 ];
 export const specialist = [
-  ["Decisions 2B", "tenvordecisions-2b", "$0.844 in · $0.211 out"],
-  ["Decisions 4B", "tenvordecisions-4b", "$0.1055 in · $0.422 out"],
-  ["Embeddings", "tenvor-embeddings", "$0.01"],
-  ["Reranker", "tenvor-reranker-v2-m3", "$0.11"],
-  ["Guard 0.6B", "tenvorguard-0.6b", "$0.0422"],
-  ["Guard 4B", "tenvorguard-4b", "$0.422"],
-  ["Kokoro speech", "kokoro-82m", "$2.495 per 1M characters"],
+  ["Embed", "tenvor-embed", "$0.01"],
+  ["Rerank", "tenvor-rerank", "$0.11 per 1M pair tokens"],
+  ["Guard Flash 0.6B", "tenvor-guard-flash", "$0.0422"],
+  ["Guard 4B", "tenvor-guard", "$0.422"],
+  ["Classify Flash 2B", "tenvor-classify-flash", "$0.0844 input"],
+  ["Classify 4B", "tenvor-classify", "$0.1055 input"],
+  ["Voice · Kokoro", "tenvor-voice", "$2.495 per 1M characters"],
 ];
 
 export const charging = [
-  "Each request is charged for its tokens or the minimum of $0.000134, whichever is larger.",
-  "Cached input is input the serving node can reuse from an earlier request, such as the repeated start of a conversation. It costs half the input price when a request asks for reuse and the node can reuse it.",
-  "If a request fails on a node before any output is sent, Tenvor may retry it once on another node, if one is free. You are not charged for the attempt that failed. If a request fails on a node after output has started, you are not charged and it is not retried.",
-  "A request that you cancel, or that stops at your own output limit, can be charged for its input and the output it generated.",
+  "Fast Standard costs at least $0.000134 per billable request. Its short-context decode benchmark is 50 tokens/s.",
+  "Fast Standard cached input costs $0.03 per million tokens when the node reuses a requested prefix.",
+  "Failed node attempts are free. Tenvor can retry on another available node at no extra cost if the first node drops before replying.",
+  "Stopping a request or reaching the output limit may incur a charge. Check Usage for the final amount.",
 ];
 
 export const example = {
   rows: [["5,000 tokens in", "$0.00030"], ["1,000 tokens out", "$0.00036"], ["Charged", "$0.00066"], ["× 10,000 a month", "$6.60"]],
-  note: "An estimate for Tenvor Fast at Standard speed. The receipt for each request is the charge.",
+  note: "Fast Standard · $0.000134 minimum per billable request. Check Usage for the final amount.",
 };

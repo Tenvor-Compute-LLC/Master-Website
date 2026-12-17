@@ -9,7 +9,7 @@ export default function Projects() {
     <section className="sec" id="use-cases">
       <div className="wrap">
         <Head num="03" eyebrow="Use cases" title="Build on open models, or serve them."
-          side="One OpenAI-compatible API, served by GPUs on the Tenvor network. Each request runs sealed. Start free, no card."
+          side="One OpenAI-compatible API, served by GPUs on the Tenvor network. Each request runs in a sealed container."
           cta={{ href: "/models", label: "See the models" }} />
         <div className="cases">
           {cases.map(c => (

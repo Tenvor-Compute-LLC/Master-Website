@@ -68,7 +68,7 @@ Set them in Vercel (Settings → Environment Variables, tick **Production**). Fo
 - `public/`: images, team photos, logos (`public/logos/eco/` holds the Integrations and Ecosystem logos), payment badges, `llms.txt` and setup scripts.
 
 ## Site facts worth knowing
-- Card payments are processed by **Stripe**. Tenvor never sees or stores card numbers.
+- Card payments are closed. **Stripe** will process them when purchases open. Tenvor never sees or stores card numbers.
 - The **Login** button in the nav opens the console at https://app.tenvor.io.
 - Careers link: https://binary.so/tenvor.
 - Integrations and the Ecosystem strip list tools that accept an OpenAI-compatible API. Only the OpenAI SDKs, curl, Pi, OpenCode and JetBrains AI Assistant have Tenvor setup guides.

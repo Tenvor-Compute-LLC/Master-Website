@@ -42,7 +42,7 @@ export const guides: { group?: string; links: NavLink[] }[] = [
 export const start = {
   intro: "Five steps from nothing to a reply. The first request guide walks through each one.",
   steps: [
-    { title: "Sign up", body: ["No card is needed, and a new account starts with $5 of free credit, valid for 14 days."] },
+    { title: "Sign up", body: ["Start free, no card required. The $5 trial offer expires 14 days after signup."] },
     { title: "Create an API key", body: ["In the ", { href: "https://app.tenvor.io/console?view=keys", text: "Console" }, ", on the API keys page. The key is shown once."] },
     { title: "Set your key and change the base URL", body: ["Keep your OpenAI SDK. Point it at ", { code: "https://orchestrator.tenvor.io/v1" }, " and read the key from ", { code: "TENVOR_API_KEY" }, "."] },
     { title: "Send one request", body: ["Python, Node and curl samples are in ", { href: "/docs/quickstart#send", text: "the guide" }, "."] },
@@ -63,11 +63,13 @@ export const glance: { k: string; v: Rich }[] = [
   { k: "Variable in our samples", v: [{ code: "TENVOR_API_KEY" }] },
   { k: "Model", v: [{ code: "tenvor-fast" }] },
 ];
-export const glanceNote: Rich = ["The live prices and the model's limits are on ", { href: "/pricing", text: "Pricing" }, " and ", { href: "/models", text: "Models" }, ". These pages do not repeat them."];
+export const glanceNote: Rich = ["See current prices and model limits on ", { href: "/pricing", text: "Pricing" }, " and ", { href: "/models", text: "Models" }, "."];
 
 export const works = {
   yes: [
     ["Chat completions"],
+    ["Embeddings (Gen 78)"],
+    ["Audio (text-to-speech, Gen 78)"],
     ["System, user and assistant messages"],
     ["Streaming"],
     ["Function tools, run by your code"],
@@ -77,7 +79,7 @@ export const works = {
     ["JSON mode, structured output and sampler controls"],
     [{ code: "reasoning_effort" }, " thinking levels, with the thinking returned as ", { code: "reasoning_content" }],
   ] as Rich[],
-  no: ["Image input", "Embeddings", "Audio"],
+  no: ["Image input"],
   note: "Unsupported fields are refused. Accepted fields with no effect are named in X-Tenvor-Ignored-Parameters.",
   more: { href: "/docs/api/chat-completions", text: "Read the Chat Completions reference" },
 };
@@ -104,7 +106,8 @@ export const alpha = {
   points: [
     "Capacity is limited, and there is no uptime or latency SLA.",
     "Your request runs in a sealed container with no internet access. That is sandboxing, not encryption: requests are not yet cryptographically protected on the node that runs them. Use Tenvor for work that is not sensitive.",
-    "If a request fails on a node before any output is sent, Tenvor may retry it once on another node, if one is free. You are not charged for the attempt that failed. If a request fails on a node after output has started, you are not charged and it is not retried. A request that you cancel, or that stops at your own output limit, can be charged for its input and the output it generated. Requests are never logged or kept. A request's content and files are erased when it finishes.",
+    "Failed node attempts are free. Tenvor can retry on another available node at no extra cost if the first node drops before replying.",
+    "Stopping a request or reaching the output limit may incur a charge. Check Usage for the final amount. For standard API requests, Tenvor keeps prompts and results for 60 seconds after the job ends, or 30 days if you opt in for that key. Other features have separate retention periods.",
   ],
   links: [
     { href: "/trust", label: "Trust page" },

@@ -68,7 +68,7 @@ export default function HeroFlow() {
       <svg className="flow__wires" aria-hidden="true" ref={wires}></svg>
       <div className="flow__grid">
         <div className="flow__col">
-          {node("in", 0, <path d="m8 8-4 4 4 4M16 8l4 4-4 4" />, "API request", "/v1/chat/completions")}
+          {node("in", 0, <path d="m8 8-4 4 4 4M16 8l4 4-4 4" />, "API request", "POST /v1/chat/completions")}
           {node("in", 1, <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></>, "SDK job", "Python · tenvor-fast")}
           {node("in", 2, <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01" /></>, "Web console", "Chat · Tenvor Fast")}
         </div>
@@ -79,14 +79,14 @@ export default function HeroFlow() {
           <div className="tags mono"><span>Routing</span><span>Scheduler</span><span>Sandbox</span><span>Metering</span></div>
         </div>
         <div className="flow__col">
-          {node("out", 0, <><rect x="6" y="6" width="12" height="12" rx="1.5" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></>, "Operator GPU", "NVIDIA · 10 GB+")}
+          {node("out", 0, <><rect x="6" y="6" width="12" height="12" rx="1.5" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></>, "Operator GPU", "NVIDIA · Fast")}
           {node("out", 1, <><rect x="3" y="4" width="18" height="7" rx="1.5" /><rect x="3" y="13" width="18" height="7" rx="1.5" /><path d="M7 7.5h.01M7 16.5h.01" /></>, "Free node", "Sealed · no network")}
           {node("out", 2, <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />, "Response", "Streamed to your app")}
         </div>
       </div>
       <div className="flow__foot mono">
         <span><i className="dot"></i>{flowLogs[tick % 5]}</span>
-        <span className="flow__stats">Context <b>64K</b> · Input <b>$0.06 / 1M</b></span>
+        <span className="flow__stats">Context <b>128K</b> · Input <b>$0.06 / 1M</b></span>
       </div>
     </div>
   );

@@ -18,8 +18,8 @@ export default function Page() {
       <main className="subpage">
         <Pricing />
         <FAQ />
-        <CtaBand num="03" eyebrow="Get started" title="Start free, no card." text="Start with a free API key and $5 of free credit, valid for 14 days. No card needed, no subscription."
-          primary={{ href: "https://app.tenvor.io/console?view=keys", label: "Get an API key" }} secondary={{ href: "/contact", label: "Talk to us" }} />
+        <CtaBand num="03" eyebrow="Get started" title="Try Chat, Work and the API." text="Start free, no card required. The $5 trial offer expires 14 days after signup."
+          primary={{ href: "https://app.tenvor.io/console?view=keys", label: "Start free" }} secondary={{ href: "/contact", label: "Talk to us" }} />
       </main>
       <PageEffects intro={false} />
     </>

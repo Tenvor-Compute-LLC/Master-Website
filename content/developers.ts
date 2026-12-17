@@ -3,26 +3,31 @@ export const CONSOLE = "https://app.tenvor.io";
 
 export const hero = {
   title: "One API call. Routed to the best machine.",
-  lead: "An OpenAI-compatible API for open models. Change the base URL and keep your SDK. You pay per token (roughly, pieces of words) and get an itemised receipt for every request.",
-  start: "Live now. No card needed. $5 of free credit, valid for 14 days.",
-  note: "Here ticket is the text of a support ticket.",
+  lead: "Use your OpenAI SDK with Tenvor’s base URL and API key. Each completed request comes with an itemised receipt.",
+  start: "Start free, no card required. The $5 trial offer expires 14 days after signup.",
+  note: "Generate a new Idempotency-Key for each request and reuse it only to retry that request.",
 };
 
 export const code: { id: string; label: string; file: string; lines: string[] }[] = [
   { id: "python", label: "Python", file: "change the base URL", lines: [
-    "import os",
+    "import os, uuid",
     "from openai import OpenAI",
     "client = OpenAI(",
     "  base_url=\"https://orchestrator.tenvor.io/v1\",",
     "  api_key=os.environ[\"TENVOR_API_KEY\"],",
     ")",
     "ask = \"Summarise this support ticket in one line.\\n\\n\"",
+    "ticket = \"I paid twice. Can you refund one charge?\"",
+    "key = str(uuid.uuid4())",
     "reply = client.chat.completions.create(",
     "  model=\"tenvor-fast\",",
     "  messages=[{\"role\": \"user\", \"content\": ask + ticket}],",
+    "  extra_headers={\"Idempotency-Key\": key},",
     ")",
+    "print(reply.choices[0].message.content)",
   ] },
   { id: "node", label: "Node", file: "change the base URL", lines: [
+    "import { randomUUID } from \"node:crypto\";",
     "import OpenAI from \"openai\";",
     "const client = new OpenAI({",
     "  baseURL: \"https://orchestrator.tenvor.io/v1\",",
@@ -30,22 +35,24 @@ export const code: { id: string; label: string; file: string; lines: string[] }[
     "});",
     "const ask =",
     "  \"Summarise this support ticket in one line.\\n\\n\";",
+    "const ticket = \"I paid twice. Can you refund one charge?\";",
+    "const key = randomUUID();",
     "const reply = await client.chat.completions.create({",
     "  model: \"tenvor-fast\",",
     "  messages: [{ role: \"user\", content: ask + ticket }],",
-    "});",
+    "}, { headers: { \"Idempotency-Key\": key } });",
+    "console.log(reply.choices[0].message.content);",
   ] },
   { id: "curl", label: "curl", file: "change the base URL", lines: [
-    "BASE=https://orchestrator.tenvor.io/v1",
     "KEY=$(date +%s)-$RANDOM  # new for each request; reuse to retry",
-    "curl $BASE/chat/completions \\",
+    "curl https://orchestrator.tenvor.io/v1/chat/completions \\",
     "  -H \"Authorization: Bearer $TENVOR_API_KEY\" \\",
     "  -H \"Content-Type: application/json\" \\",
     "  -H \"Idempotency-Key: $KEY\" \\",
     "  -d '{",
     "  \"model\": \"tenvor-fast\",",
     "  \"messages\": [{\"role\": \"user\", \"content\":",
-    "  \"Summarise this support ticket in one line.\\n\\n…\"}]",
+    "  \"Summarise this support ticket in one line.\\n\\nI paid twice. Can you refund one charge?\"}]",
     "}'",
   ] },
 ];
@@ -58,8 +65,8 @@ export const receipt = [
 ];
 
 export const response = {
-  node: "A node is a GPU machine on the network, run by one of Tenvor's operators. Tenvor enrols it, and the Tenvor Node app tests it, before it gets any work. Your request runs in a sealed container.",
-  every: "Every request gets its own receipt.",
+  node: "Tenvor Node tests each operator’s GPU before it serves requests. Your request runs in a sealed container.",
+  every: "Every completed request gets its own receipt.",
   json: [
     "{",
     "  \"id\": \"chatcmpl-…\",",
@@ -79,14 +86,14 @@ export const response = {
 };
 
 export const price = {
-  rows: [["$0.06", "per million tokens in"], ["$0.36", "per million tokens out"], ["65,536", "tokens in the context window"]],
-  text: "You pay per token (roughly, pieces of words): about 7,400 replies like the sample for $1.",
+  rows: [["$0.06", "per million tokens in"], ["$0.36", "per million tokens out"], ["131,072", "tokens in the context window"]],
+  text: "Gen 78 pricing · Fast Standard · $0.03 per million cached input tokens · $0.000134 minimum per billable request.",
   plans: "Monthly plans and card payments are not open yet.",
 };
 
 export const works = {
-  yes: ["Chat completions", "System, user and assistant messages", "Streaming", "Function tools, run by your code", "<code>temperature</code>, <code>top_p</code>, <code>stop</code>, <code>max_tokens</code>", "Idempotency keys", "Usage and charge for every request", "Fetch a result again by its id", "JSON mode, structured output and sampler controls", "<code>reasoning_effort</code> thinking levels, with the thinking returned as <code>reasoning_content</code>"],
-  no: ["Image input", "Embeddings", "Audio"],
+  yes: ["Chat completions", "Embeddings (Gen 78)", "Audio (text-to-speech, Gen 78)", "System, user and assistant messages", "Streaming", "Function tools, run by your code", "<code>temperature</code>, <code>top_p</code>, <code>stop</code>, <code>max_tokens</code>", "Idempotency keys", "Usage and charge for every request", "Fetch a result again by its id", "JSON mode, structured output and sampler controls", "<code>reasoning_effort</code> thinking levels, with the thinking returned as <code>reasoning_content</code>"],
+  no: ["Image input"],
   note: "A request that uses a control or an input Tenvor does not support is rejected with an error. Accepted fields with no effect are named in X-Tenvor-Ignored-Parameters.",
 };
 
@@ -99,18 +106,18 @@ export const tools = [
 
 export const model = {
   title: "Live now: Tenvor Fast.",
-  rows: [["API id", "tenvor-fast"], ["Context window", "65,536 tokens"], ["Max output", "65,536 tokens"], ["Reasoning", "6 levels"]],
+  rows: [["API id", "tenvor-fast"], ["Context window", "128K (131,072 tokens)"], ["Max input", "131,071 tokens with reasoning off"], ["Max output", "65,536 tokens within context"], ["Reasoning", "6 levels"]],
 };
 
 export const alpha = [
   "Tenvor is in alpha. Current limits are on the <a href=\"/trust\">Trust page</a>.",
-  "If a request fails on a node before any output is sent, Tenvor may retry it once on another node, if one is free. You are not charged for the attempt that failed.",
-  "If a request fails on a node after output has started, you are not charged and it is not retried. A request that you cancel, or that stops at your own output limit, can be charged for its input and the output it generated.",
+  "Failed node attempts are free. Tenvor can retry on another available node at no extra cost if the first node drops before replying.",
+  "Stopping a request or reaching the output limit may incur a charge. Check Usage for the final amount.",
   "Requests run in a sealed container, but they are not yet encrypted on the node that runs them. Use Tenvor for work that is not sensitive.",
 ];
 
 export const steps = [
-  { name: "Sign up", text: "New accounts start with $5 of free credit, valid for 14 days. No card needed." },
+  { name: "Sign up", text: "One $5 trial per verified email for Chat, Work and the API. Check your balance in the console." },
   { name: "Create an API key", text: "In the <a href=\"https://app.tenvor.io/console?view=keys\" target=\"_blank\" rel=\"noopener\">Console</a>. Keys look like <code>sk-dc-…</code>" },
   { name: "Change your base URL", text: "Keep your SDK. The model id is <code>tenvor-fast</code>" },
 ];

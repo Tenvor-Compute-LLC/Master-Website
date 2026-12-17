@@ -1,44 +1,47 @@
 export const head = {
   kicker: "Models",
   title: "Open models, one API.",
-  intro: "Call Tenvor Fast by its id, with the OpenAI SDK you already use.",
+  intro: "Use Tenvor Fast for chat and code, or choose a model for search, safety, classification or speech.",
 };
 
 export const live = {
   name: "Tenvor Fast",
   id: "tenvor-fast",
-  text: "Draft text, write code, call tools and stream structured responses with Tenvor Fast.",
-  tags: ["64K context", "tools", "reasoning", "streaming"],
-  prices: [["$0.06", "Input"], ["Half", "Cached input"], ["$0.36", "Output"]],
-  per: "per million tokens, Standard speed · minimum $0.000134 a request",
-  // limits from Tenvor's public catalog, orchestrator.tenvor.io/api/catalog/public (read 2026-12-15)
-  rows: [["Context window", "65,536 tokens"], ["Max output", "65,536 tokens"], ["Max input", "4 MB"],
+  text: "Tenvor Fast is a next-generation hybrid mixture-of-experts model with about 57B total parameters and roughly 3B active in the backbone per token.",
+  tags: ["128K context", "tools", "reasoning", "streaming"],
+  prices: [["$0.06", "Input"], ["$0.03", "Cached input"], ["$0.36", "Output"]],
+  per: "Gen 78 pricing · Standard · $0.000134 minimum per billable request",
+  // Public Chat Completions limits. Input and output share the context window.
+  rows: [["Context window", "131,072 tokens"], ["Max input", "131,071 tokens with reasoning off"], ["Max output", "65,536 tokens within context"],
+    ["Standard benchmark", "50 tokens/s, short-context decode"],
     ["JSON output", "Object · schema"], ["Reasoning", "6 levels"], ["Used in", "API · Chat & Work"]],
 };
 
-/** The rest of the price list in content/pricing.ts: [name, id, use]. */
+/** One row per capability, with Flash listed first where available. */
 export const more = [
-  ["Tenvor Cyber", "tenvor-cyber", "Defensive security"],
-  ["Decisions 2B", "tenvordecisions-2b", "Decisions"],
-  ["Decisions 4B", "tenvordecisions-4b", "Decisions"],
-  ["Embeddings", "tenvor-embeddings", "Search"],
-  ["Reranker", "tenvor-reranker-v2-m3", "Search ranking"],
-  ["Guard 0.6B", "tenvorguard-0.6b", "Safety checks"],
-  ["Guard 4B", "tenvorguard-4b", "Safety checks"],
-  ["Kokoro speech", "kokoro-82m", "Text to speech"],
+  ["Embed", "tenvor-embed", "Embeddings", "/v1/embeddings"],
+  ["Voice", "tenvor-voice", "Kokoro text-to-speech", "/v1/audio/speech"],
+  ["Rerank", "tenvor-rerank", "Search ranking", "/v1/rerank"],
+  ["Guard", "tenvor-guard-flash", "Moderation · Flash 0.6B and 4B", "/v1/moderations", "tenvor-guard"],
+  ["Classify", "tenvor-classify-flash", "Classification · Flash 2B and 4B", "/v1/classifications", "tenvor-classify"],
+  ["Tenvor Fast Cyber", "tenvor-fast-cyber", "Invite-only preview · A defensive-security fine-tune of Fast with the same 128K context."],
 ];
 
 export const use = {
   title: "Swap the base URL.",
-  text: "Point any OpenAI client at Tenvor and pass the model id. Streaming, function tools and reasoning are all supported.",
+  text: "Use the OpenAI SDK with your Tenvor key. Generate a new Idempotency-Key for each request and reuse it on retry.",
   file: "hello.py",
   code: [
-    "# the OpenAI SDK, pointed at Tenvor",
+    "import os, uuid",
+    "from openai import OpenAI",
     "client = OpenAI(base_url=\"https://orchestrator.tenvor.io/v1\",",
     "                api_key=os.environ[\"TENVOR_API_KEY\"])",
+    "key = str(uuid.uuid4())",
     "reply = client.chat.completions.create(",
     "    model=\"tenvor-fast\",",
     "    messages=[{\"role\": \"user\", \"content\": \"Hello!\"}],",
+    "    extra_headers={\"Idempotency-Key\": key},",
     ")",
+    "print(reply.choices[0].message.content)",
   ],
 };

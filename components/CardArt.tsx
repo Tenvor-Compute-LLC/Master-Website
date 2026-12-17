@@ -167,7 +167,7 @@ const scenes: Record<Art, ReactNode> = {
     <Node x={100} y={14} w={32} d={42} h={40} />
     <Box x={100} y={96} z={6} w={36} d={1} h={48} c="iso__paper" />
     <g transform={onFace(103, 97, 47)} className="iso__txt iso__txt--ink">
-      <text className="b">Receipt</text>
+      <text className="b">Standard</text>
       <text y="9">tokens in</text><text x="30" y="9" textAnchor="end">14</text>
       <text y="17">tokens out</text><text x="30" y="17" textAnchor="end">9</text>
       <text y="29" className="a">$0.000134</text>
@@ -185,15 +185,15 @@ const scenes: Record<Art, ReactNode> = {
     <path className="iso__slot" d={path([[18, 64, 28], [80, 64, 28]])} />
     <Box x={19} y={63} z={28} w={60} d={1} h={84} c="iso__paper" />
     <g transform={onFace(23, 64, 108)} className="iso__txt iso__txt--ink">
-      <text className="b">Receipt</text><text x="53" textAnchor="end" className="s">tenvor-fast</text>
-      {[["input 14", "$0.0000008"], ["cached 0", "$0.0000000"], ["output 9", "$0.0000032"], ["failed try", "$0.00"]].map(([k, c], i) =>
+      <text className="b">Standard</text><text x="53" textAnchor="end" className="s">tenvor-fast</text>
+      {[["14 in", "$0.00000084"], ["cached 0", "$0.0000000"], ["9 out", "$0.00000324"], ["failed try", "$0.00"]].map(([k, c], i) =>
         <g key={k} className="iso__in" style={at(0.3 + i * 0.45)}><text y={12 + i * 9}>{k}</text><text x="53" y={12 + i * 9} textAnchor="end">{c}</text></g>)}
       <path className="iso__rule" d="M0 47.5H53" />
       <g className="iso__in" style={at(2.2)}><text y="58">minimum</text><text x="53" y="58" textAnchor="end" className="a">$0.000134</text></g>
     </g>
     <Lbl s="$0.06 / 1M in" p={[120, 14, 24]} />
     <Lbl s="failed try $0.00" p={[16, 110, 40]} c="is-on" />
-    <Lbl s="one per request" p={[113, 92, 30]} />
+    <Lbl s="Standard receipt" p={[113, 92, 30]} />
     <Lbl s="1M micro-USD = $1" p={[60, 128, 6]} />
   </>,
 };
