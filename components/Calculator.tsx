@@ -27,7 +27,7 @@ function Tween({ value, fmt, id, className }: { value: number; fmt: (v: number) 
   return <strong ref={el} id={id} className={className}>{initial}</strong>;
 }
 
-// Gen 78 Qwen 4, Fast Standard. The minimum applies to each request.
+// Tenvor 4.0 (Qwen 4), Fast Standard. The minimum applies to each request.
 const input = 4000, output = 1000;
 const requestUSD = Math.max(0.000134, (input * 0.06 + output * 0.36) / 1_000_000);
 const perMillionUSD = requestUSD * 1_000_000 / (input + output);
@@ -44,7 +44,7 @@ export default function Calculator() {
         <div><small className="mono" style={{ whiteSpace: "nowrap" }}>Rented GPU / month</small><Tween id="r-now" value={now} fmt={money} /></div>
         <div><small className="mono" style={{ whiteSpace: "nowrap" }}>Saved / month</small><Tween id="r-money" className="accent" value={Math.max(0, now - tenvor)} fmt={money} /></div>
       </div>
-      <p className="calc__note">Gen 78 Qwen 4 · Fast Standard · about <b id="r-tenvor">{cents(tenvor)}</b> a month.<br /><small>Assumes 4,000 uncached input and 1,000 output tokens per request, with a $0.000134 minimum. Shared capacity, no uptime SLA.</small></p>
+      <p className="calc__note">Tenvor 4.0 · Qwen 4 · Fast Standard · about <b id="r-tenvor">{cents(tenvor)}</b> a month.<br /><small>Assumes 4,000 uncached input and 1,000 output tokens per request, with a $0.000134 minimum. Shared capacity, no uptime SLA.</small></p>
       <Btn href="https://app.tenvor.io/console?view=keys" variant="accent" block>Start free, no card</Btn>
     </div>
   );

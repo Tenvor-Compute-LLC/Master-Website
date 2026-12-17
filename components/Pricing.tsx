@@ -60,7 +60,7 @@ export default function Pricing() {
           </details>
         ) : (
           <div className="pmore pmore--open">
-            <h3>Gen 78 pricing</h3>
+            <h3>Tenvor 4.0 pricing</h3>
             <p className="pmore__note">Prices per 1 million tokens, unless noted.</p>
             <div className="rates">{tiered.map(m => (
               <div className="d-tbl d-tbl--fit" key={m.id}><table>

@@ -87,7 +87,7 @@ export const response = {
 
 export const price = {
   rows: [["$0.06", "per million tokens in"], ["$0.36", "per million tokens out"], ["131,072", "tokens in the context window"]],
-  text: "Gen 78 pricing · Fast Standard · $0.03 per million cached input tokens · $0.000134 minimum per billable request.",
+  text: "Tenvor 4.0 pricing · Fast Standard · $0.03 per million cached input tokens · $0.000134 minimum per billable request.",
   plans: "Monthly plans and card payments are not open yet.",
 };
 

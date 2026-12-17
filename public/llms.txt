@@ -2,24 +2,48 @@
 
 > Tenvor is an open-model cloud: one OpenAI-compatible API for open models, served by GPUs in PCs around the world. Each request runs in a sealed container (no network, rootless, read-only model files). Operated by Tenvor Compute LLC.
 
-Updated 17 December 2026 for generation 78. This file replaces earlier descriptions of Tenvor's models, prices and limits.
+Tenvor 4.0 is the current release (17 December 2026). This file replaces earlier descriptions of Tenvor's models, prices and limits. A longer guide with code for every endpoint is at https://www.tenvor.io/llms-full.txt.
 
-- Free ($0). No card required. The one-time $5 signup offer covers Chat, Work and the API once per verified email. Unused credit expires 14 days after signup. Check the console for your balance. Free and trial users can create an API key after reverification.
-- OpenAI SDK base URL `https://orchestrator.tenvor.io/v1`. Send direct requests to `POST /v1/chat/completions`. Generate one `Idempotency-Key` per new request and reuse it on retry.
+## What's new in Tenvor 4.0
+
+- Tenvor Fast now runs Qwen 4, with a 128K context window and up to 65,536 output tokens.
+- Small models: embeddings, reranking, moderation, classification and text-to-speech, each on its own OpenAI-style route with the same API key.
+- Speed tiers for Tenvor Fast: Standard, Priority and Ultrafast.
+- Tenvor Fast Cyber, a defensive-security fine-tune (invite-only preview).
+- A one-time $5 signup credit for Chat, Work and the API.
+
+## Get started
+
+1. Sign up at https://www.tenvor.io. No card required. Each verified email gets a one-time $5 credit for Chat, Work and the API. Unused credit expires 14 days after signup.
+2. Open API keys in the console (https://app.tenvor.io/console?view=keys) and create a key. Free and trial accounts verify their identity first. The key starts with `sk-dc-` and is shown once.
+3. Put the key in `TENVOR_API_KEY` and point any OpenAI SDK at the base URL `https://orchestrator.tenvor.io/v1`.
+4. Send `POST /v1/chat/completions` with `"model": "tenvor-fast"`. Generate one `Idempotency-Key` per new request and reuse it on retry.
+5. Check Usage in the console for what each request cost.
+
+## Tenvor Fast (chat)
+
 - Tenvor Fast (`tenvor-fast`) supports tools, reasoning and streaming. Chat Completions shares 128K (131,072 tokens) between input and output. At most 131,071 input tokens with reasoning off, and up to 65,536 output tokens within that window.
 - Tenvor Fast Cyber (`tenvor-fast-cyber`) is a defensive-security fine-tune of Fast with the same 128K context. Invite-only preview.
-- `GET /v1/models` lists chat models only. [GET /api/catalog/utility](https://orchestrator.tenvor.io/api/catalog/utility) lists small models, prices and voices without a key.
-- Small models have a $0.000002 minimum per billable request. Use these public IDs and POST routes.
-  - Embed `tenvor-embed` → `/v1/embeddings` · $0.01 per 1M tokens
-  - Rerank `tenvor-rerank` → `/v1/rerank` · $0.11 per 1M pair tokens
-  - Guard `tenvor-guard-flash` ($0.0422 per 1M tokens), `tenvor-guard` ($0.422 per 1M tokens) → `/v1/moderations`
-  - Classify `tenvor-classify-flash` ($0.0844 per 1M tokens), `tenvor-classify` ($0.1055 per 1M tokens) → `/v1/classifications`
-  - Voice `tenvor-voice` (54 voices, English text) → `/v1/audio/speech` · $2.495 per 1M characters
-- Use `tenvor-guard-flash` and `tenvor-classify-flash`. The larger 4B variants `tenvor-guard` and `tenvor-classify` are capacity-limited. They may return `503 model_unavailable` at no charge.
-- Fast tiers are Standard, Priority and Ultrafast. Standard has a short-context decode benchmark of 50 tokens/s. Ultrafast targets 500 tokens/s when qualifying capacity is available. Priority and Ultrafast fall back to the highest available lower tier by default. With `tenvor_service_tier_fallback: "none"`, an unavailable tier returns an uncharged `429 service_tier_unavailable`.
-- Gen 78 pricing for Fast Standard is $0.06 per million input tokens, $0.03 cached and $0.36 per million output tokens. Minimum $0.000134 per billable request.
+- Speed tiers: set `service_tier` to `standard` (the default), `priority` or `ultrafast`. Standard has a short-context decode benchmark of 50 tokens/s. Ultrafast targets 500 tokens/s when qualifying capacity is available. Priority and Ultrafast fall back to the highest available lower tier by default. With `tenvor_service_tier_fallback: "none"`, an unavailable tier returns an uncharged `429 service_tier_unavailable`.
+- Fast Standard costs $0.06 per million input tokens, $0.03 cached and $0.36 per million output tokens. Minimum $0.000134 per billable request.
 - Failed node attempts are free. Tenvor can retry on another available node at no extra cost if the first node drops before replying.
 - Stopping a request or reaching the output limit may incur a charge. Check Usage for the final amount.
+
+## Small models
+
+Same API key and base URL as chat. Minimum $0.000002 per billable request.
+
+- Embeddings: turn text into a 1,024-number vector for search, retrieval and clustering. `tenvor-embed` → `POST /v1/embeddings` with `model` and `input`. $0.01 per 1M tokens.
+- Rerank: order documents by how well they answer a query. `tenvor-rerank` → `POST /v1/rerank` with `model`, `query`, `documents` (array of strings) and optional `top_n`. Each result has the document's `index` and a `relevance_score`. $0.11 per 1M pair tokens.
+- Moderation: check text for unsafe content. `tenvor-guard-flash` → `POST /v1/moderations` with `model` and `input`. Read `results[0].flagged`. $0.0422 per 1M tokens.
+- Classification: sort text into labels you supply. `tenvor-classify-flash` → `POST /v1/classifications` with `model`, `input` and `labels`. Returns the best label and a score for each label. $0.0844 per 1M tokens.
+- Text-to-speech: 54 voices reading English text up to 4,096 characters. `tenvor-voice` → `POST /v1/audio/speech` with `model`, `input`, `voice` (such as `af_heart`) and `response_format` (`wav`). Returns audio. $2.495 per 1M characters. Text in a non-Latin script is refused with `unsupported_script`.
+- The larger 4B variants `tenvor-guard` ($0.422 per 1M tokens) and `tenvor-classify` ($0.1055 per 1M tokens) are capacity-limited. They may return `503 model_unavailable` at no charge. Use the flash models.
+- `GET /v1/models` lists chat models only. [GET /api/catalog/utility](https://orchestrator.tenvor.io/api/catalog/utility) lists small models, prices and voices without a key.
+- A small-model response's `model` field names the underlying open model, not the public ID.
+
+## Account, data and operators
+
 - Purchases unavailable. Monthly plan previews list Lite at $6 for 44 credits per weekly window, Plus at $18 for 132 and Max at $60 for 440. Unused credits roll over at 20% for Lite, 40% for Plus and 60% for Max. When purchases open, a $10 top-up will add 250 credits.
 - Data: Nodes keep no request log. Tenvor temporarily stores requests and results for processing, quality checks and recovery. The node operator can read your prompt, so keep sensitive data out. See https://www.tenvor.io/legal/privacy for retention periods.
 - Operators: by invitation on Windows 11 or Linux. Small models start at 6 GB NVIDIA VRAM and 10 GB free disk, depending on the pack. Fast chat needs about 35 GB free disk. Tenvor Node checks the machine before downloading weights and waits if no workload qualifies.
@@ -27,6 +51,7 @@ Updated 17 December 2026 for generation 78. This file replaces earlier descripti
 
 ## Docs
 
+- [Full guide for LLMs](https://www.tenvor.io/llms-full.txt): every endpoint with code
 - [Documentation](https://www.tenvor.io/docs): from a new account to a first reply and its receipt
 - [Quickstart](https://www.tenvor.io/docs/quickstart): your first request
 - [Chat Completions API](https://www.tenvor.io/docs/api/chat-completions): request and response reference

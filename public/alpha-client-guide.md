@@ -49,7 +49,7 @@ See https://www.tenvor.io/legal/privacy for details.
   https://www.tenvor.io/pricing. They change, so check them there.
 - Fast has a 128K (131,072-token) context window. With reasoning off, input
   can reach 131,071 tokens. Output is limited to 65,536 tokens or the space left.
-- Gen 78 pricing for Fast Standard is $0.06 per million input tokens, $0.03 cached
+- Tenvor 4.0 pricing for Fast Standard is $0.06 per million input tokens, $0.03 cached
   and $0.36 per million output tokens. Minimum $0.000134 per billable request.
 - Priority and Ultrafast need free qualifying capacity. Premium requests default
   to the highest available lower tier if needed. Set
