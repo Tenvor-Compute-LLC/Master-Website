@@ -43,10 +43,10 @@ export default function ModelRoster() {
         <ul className="tags">{live.tags.map((t, i) => <li key={t}><span className={`mono${i < tags ? " on" : ""}`}>{t}</span></li>)}</ul>
         <span className="ros__bar" aria-hidden="true"><span style={{ transform: `scaleX(${hit ? fill : 0})` }}></span></span>
       </div>
-      {more.slice(0, 2).map(([n, id, u]) => (
+      {more.slice(0, 2).map(({ name, ids: [id], use }) => (
         <div className="ros__row ros__row--next" key={id}>
-          <div className="ros__top"><b>{n}</b><code>{id}</code></div>
-          <p className="mono ros__meta">{u}</p>
+          <div className="ros__top"><b>{name}</b><code>{id}</code></div>
+          <p className="mono ros__meta">{use}</p>
         </div>
       ))}
       <a href="#more" className="mono ros__road">See all models and variants</a>

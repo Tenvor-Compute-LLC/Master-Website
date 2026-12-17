@@ -1,3 +1,5 @@
+import type { smallModelRates } from "./pricing";
+
 export const head = {
   kicker: "Models",
   title: "Open models, one API.",
@@ -17,15 +19,16 @@ export const live = {
     ["JSON output", "Object · schema"], ["Reasoning", "6 levels"], ["Used in", "API · Chat & Work"]],
 };
 
-/** One row per capability, with Flash listed first where available. */
-export const more = [
-  ["Embed", "tenvor-embed", "Embeddings", "/v1/embeddings"],
-  ["Voice", "tenvor-voice", "Text-to-speech · 54 voices", "/v1/audio/speech"],
-  ["Rerank", "tenvor-rerank", "Search ranking", "/v1/rerank"],
-  ["Guard", "tenvor-guard-flash", "Moderation · Use Flash. The larger 4B variant is capacity-limited and may return 503 model_unavailable at no charge.", "/v1/moderations", "tenvor-guard"],
-  ["Classify", "tenvor-classify-flash", "Classification · Use Flash. The larger 4B variant is capacity-limited and may return 503 model_unavailable at no charge.", "/v1/classifications", "tenvor-classify"],
-  ["Tenvor Fast Cyber", "tenvor-fast-cyber", "Invite-only preview · A defensive-security fine-tune of Fast with the same 128K context."],
+const flash = "Use Flash. The larger 4B variant is capacity-limited and may return 503 model_unavailable at no charge.";
+/** One card per capability, with Flash listed first where available. */
+export const more: { name: string; use: string; ids: (keyof typeof smallModelRates)[]; route: string; text: string; docs: string }[] = [
+  { name: "Embed", use: "Embeddings", ids: ["tenvor-embed"], route: "/v1/embeddings", text: "Turn text into vectors for search and matching.", docs: "/docs/api/embeddings" },
+  { name: "Rerank", use: "Search ranking", ids: ["tenvor-rerank"], route: "/v1/rerank", text: "Order search results by how well they answer a query.", docs: "/docs/api/rerank" },
+  { name: "Guard", use: "Moderation", ids: ["tenvor-guard-flash", "tenvor-guard"], route: "/v1/moderations", text: flash, docs: "/docs/api/moderations" },
+  { name: "Classify", use: "Classification", ids: ["tenvor-classify-flash", "tenvor-classify"], route: "/v1/classifications", text: flash, docs: "/docs/api/classifications" },
+  { name: "Voice", use: "Text-to-speech", ids: ["tenvor-voice"], route: "/v1/audio/speech", text: "54 voices that read English.", docs: "/docs/api/audio-speech" },
 ];
+export const cyber = { name: "Tenvor Fast Cyber", use: "Invite-only preview", id: "tenvor-fast-cyber", text: "A defensive-security fine-tune of Fast with the same 128K context." };
 
 export const use = {
   title: "Swap the base URL.",

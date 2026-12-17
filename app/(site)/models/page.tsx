@@ -1,12 +1,14 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageEffects from "@/components/PageEffects";
 import Head from "@/components/Head";
 import ModelRoster from "@/components/ModelRoster";
 import Globe from "@/components/Globe";
-import { Btn, Eyebrow, H2 } from "@/components/ui";
+import { Arrow, Btn, Eyebrow, H2 } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
-import { head, live, more, use } from "@/content/models";
+import { cyber, head, live, more, use } from "@/content/models";
+import { smallModelRates } from "@/content/pricing";
 
 export const metadata: Metadata = pageMeta("Models | Tenvor", "/models", head.intro);
 
@@ -52,13 +54,27 @@ export default function Page() {
         <section className="sec" id="more">
           <div className="wrap">
             <Head num="03" eyebrow="Utility models and previews" title="Search, safety, classification and speech." side="Choose a model by capability. Fast Cyber requires an invitation for your account." />
-            <div className="pmore reveal">
-              <div className="d-tbl d-tbl--fit"><table>
-                <thead><tr><th scope="col">Model and request ID</th><th scope="col">Use and route</th></tr></thead>
-                <tbody>{more.map(([name, id, use, route, variant]) => <tr key={id}><th scope="row">{name}<br /><code>{id}</code>{variant && <><br /><code>{variant}</code></>}</th><td>{use}{route && <><br /><code>POST {route}</code></>}</td></tr>)}</tbody>
-              </table></div>
-              <p className="pmore__note"><a href="/pricing" className="link">See all prices</a></p>
+            <div className="grid3">
+              {more.map(c => (
+                <div className="plan reveal" key={c.name}>
+                  <h4>{c.name}</h4>
+                  <p className="mono sub">{c.use} · {smallModelRates[c.ids[0]].replace(/^\S+ /, "")}</p>
+                  <p>{c.text}</p>
+                  <dl className="mdl__rows mdl__card">
+                    {c.ids.map(id => <div key={id}><dt><code>{id}</code></dt><dd>{smallModelRates[id].split(" ")[0]}</dd></div>)}
+                    <div><dt>POST</dt><dd><code>{c.route}</code></dd></div>
+                  </dl>
+                  <Link href={c.docs} className="link" aria-label={`Read the ${c.name} docs`}>Read the docs <Arrow className="accent" /></Link>
+                </div>
+              ))}
+              <div className="plan reveal">
+                <h4>{cyber.name}</h4>
+                <p className="mono sub">{cyber.use}</p>
+                <p>{cyber.text}</p>
+                <dl className="mdl__rows mdl__card"><div><dt><code>{cyber.id}</code></dt></div></dl>
+              </div>
             </div>
+            <p className="pmore__note"><a href="/pricing" className="link">See all prices</a></p>
           </div>
         </section>
 
