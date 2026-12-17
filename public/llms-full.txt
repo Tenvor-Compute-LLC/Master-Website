@@ -1,0 +1,172 @@
+# Tenvor: full guide for LLMs and developers
+
+> Tenvor is an open-model cloud: one OpenAI-compatible API for open models, served by GPUs in PCs around the world. Each request runs in a sealed container (no network, rootless, read-only model files). Operated by Tenvor Compute LLC.
+
+Tenvor 4.0 is the current release (17 December 2026). This guide replaces earlier descriptions of Tenvor's models, prices and limits. The short index is https://www.tenvor.io/llms.txt and the human docs are at https://www.tenvor.io/docs. Where this file and the docs differ, the docs are right.
+
+## What's new in Tenvor 4.0
+
+- Tenvor Fast (`tenvor-fast`) now runs Qwen 4, with a 128K context window and up to 65,536 output tokens.
+- Small models on their own routes: embeddings, reranking, moderation, classification and text-to-speech (54 voices).
+- Speed tiers for Tenvor Fast: Standard, Priority and Ultrafast.
+- Tenvor Fast Cyber (`tenvor-fast-cyber`), a defensive-security fine-tune (invite-only preview).
+- A one-time $5 signup credit for Chat, Work and the API.
+
+## Get started
+
+1. Sign up at https://www.tenvor.io. No card required. Each verified email gets a one-time $5 credit for Chat, Work and the API. Unused credit expires 14 days after signup.
+2. Open API keys in the console (https://app.tenvor.io/console?view=keys) and create a key. Free and trial accounts verify their identity first. The key starts with `sk-dc-`, is shown once, and can spend your balance: keep it out of source code, URLs and screenshots.
+3. Put the key in an environment variable:
+
+```sh
+export TENVOR_API_KEY="sk-dc-..."
+```
+
+4. Use any OpenAI SDK with the base URL `https://orchestrator.tenvor.io/v1`, or call the routes directly. Every request needs `Authorization: Bearer $TENVOR_API_KEY`; without it the API returns 401.
+5. Check Usage in the console for what each request cost.
+
+## First chat request
+
+Generate one `Idempotency-Key` per new request and reuse it when you retry that request, so a retry is never charged twice.
+
+Python (`pip install openai`):
+
+```python
+import os, uuid
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://orchestrator.tenvor.io/v1",
+    api_key=os.environ["TENVOR_API_KEY"],
+)
+reply = client.chat.completions.create(
+    model="tenvor-fast",
+    messages=[{"role": "user", "content": "Say hello in one line."}],
+    extra_headers={"Idempotency-Key": str(uuid.uuid4())},
+)
+print(reply.choices[0].message.content)
+print(reply.usage)
+```
+
+Node (`npm install openai`):
+
+```js
+import { randomUUID } from "node:crypto";
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://orchestrator.tenvor.io/v1",
+  apiKey: process.env.TENVOR_API_KEY,
+});
+const reply = await client.chat.completions.create({
+  model: "tenvor-fast",
+  messages: [{ role: "user", content: "Say hello in one line." }],
+}, { headers: { "Idempotency-Key": randomUUID() } });
+console.log(reply.choices[0].message.content);
+```
+
+curl:
+
+```sh
+curl https://orchestrator.tenvor.io/v1/chat/completions \
+  -H "Authorization: Bearer $TENVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(date +%s)-$RANDOM" \
+  -d '{"model": "tenvor-fast", "messages": [{"role": "user", "content": "Say hello in one line."}]}'
+```
+
+## Tenvor Fast
+
+- Model IDs: `tenvor-fast`; `tenvor-fast-cyber` (invite-only preview, same 128K context).
+- Supports tools, reasoning and streaming.
+- Context: 128K (131,072 tokens) shared between input and output. At most 131,071 input tokens with reasoning off, and up to 65,536 output tokens within that window.
+- Speed tiers: set `service_tier` to `standard` (the default; `auto`, `default` or omitted mean the same), `priority` or `ultrafast`. Standard uses a 50 tokens/s short-context decode benchmark. Ultrafast targets 500 tokens/s when qualifying capacity is available. Priority and Ultrafast fall back to the highest available lower tier by default (`tenvor_service_tier_fallback: "lower"`). With `tenvor_service_tier_fallback: "none"`, an unavailable tier returns an uncharged `429 service_tier_unavailable`.
+- Price at Standard: $0.06 per million input tokens, $0.03 per million cached input tokens and $0.36 per million output tokens. Minimum $0.000134 per billable request.
+- `GET /v1/models` lists the chat models.
+
+## Small models
+
+All small models use the same API key and base URL as chat, with `Content-Type: application/json`. Minimum $0.000002 per billable request. `GET https://orchestrator.tenvor.io/api/catalog/utility` lists them, with prices and voices, without a key. A response's `model` field names the underlying open model, not the public ID.
+
+| Task | Model ID | Route | Price |
+|---|---|---|---|
+| Embeddings | `tenvor-embed` | `POST /v1/embeddings` | $0.01 per 1M tokens |
+| Rerank | `tenvor-rerank` | `POST /v1/rerank` | $0.11 per 1M pair tokens |
+| Moderation | `tenvor-guard-flash` | `POST /v1/moderations` | $0.0422 per 1M tokens |
+| Classification | `tenvor-classify-flash` | `POST /v1/classifications` | $0.0844 per 1M tokens |
+| Text-to-speech | `tenvor-voice` | `POST /v1/audio/speech` | $2.495 per 1M characters |
+
+The larger 4B variants `tenvor-guard` ($0.422 per 1M tokens) and `tenvor-classify` ($0.1055 per 1M tokens) use the same routes but are capacity-limited: they may return `503 model_unavailable`, and nothing is charged. Use the flash models.
+
+### Embeddings
+
+Turns text into a 1,024-number vector for search, retrieval and clustering. The vector is in `data[0].embedding`.
+
+```sh
+curl https://orchestrator.tenvor.io/v1/embeddings \
+  -H "Authorization: Bearer $TENVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "tenvor-embed", "input": "Tenvor routes requests to open models."}'
+```
+
+### Rerank
+
+Orders documents by how well they answer a query. `documents` is an array of strings; `top_n` is optional and limits how many results come back. Each result gives the document's original `index` and its `relevance_score` (higher is better).
+
+```sh
+curl https://orchestrator.tenvor.io/v1/rerank \
+  -H "Authorization: Bearer $TENVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "tenvor-rerank", "query": "What is the capital of France?", "documents": ["Paris is the capital of France.", "Bananas are yellow."]}'
+```
+
+Response: `{"object": "list", "results": [{"index": 0, "relevance_score": 8.77}, {"index": 1, "relevance_score": -11.0}], "usage": {...}}`
+
+### Moderation
+
+Checks text for unsafe content, in the OpenAI moderations format. Read `results[0].flagged` for the overall result. A category is `null` when the model does not cover it.
+
+```sh
+curl https://orchestrator.tenvor.io/v1/moderations \
+  -H "Authorization: Bearer $TENVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "tenvor-guard-flash", "input": "How do I bake bread?"}'
+```
+
+### Classification
+
+Sorts text into labels you supply. Each item in `data` has the best `label` and a `scores` object with a probability for every label.
+
+```sh
+curl https://orchestrator.tenvor.io/v1/classifications \
+  -H "Authorization: Bearer $TENVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "tenvor-classify-flash", "input": "My card was charged twice", "labels": ["billing", "technical", "other"]}'
+```
+
+### Text-to-speech
+
+Reads English text aloud in one of 54 voices, such as `af_heart`. `input` is up to 4,096 characters. Text with letters outside the Latin script is refused with `unsupported_script`. The response body is the audio file. Voice IDs and samples: https://www.tenvor.io/docs/api/audio-speech
+
+```sh
+curl https://orchestrator.tenvor.io/v1/audio/speech \
+  -H "Authorization: Bearer $TENVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "tenvor-voice", "input": "Hello from Tenvor.", "voice": "af_heart", "response_format": "wav"}' \
+  --output hello.wav
+```
+
+## Errors to expect
+
+- `401`: missing or invalid API key.
+- `429 service_tier_unavailable`: the requested speed tier had no capacity and fallback was `"none"`. Not charged.
+- `503 model_unavailable`: no capacity for that model right now. Not charged.
+- `unsupported_script`: text-to-speech input contains letters outside the Latin script.
+- Failed node attempts are free. Tenvor can retry on another available node at no extra cost if the first node drops before replying. Stopping a request or reaching the output limit may incur a charge; check Usage for the final amount.
+
+## Account, plans and data
+
+- Purchases are not open yet. Monthly plan previews list Lite at $6 for 44 credits per weekly window, Plus at $18 for 132 and Max at $60 for 440. Unused credits roll over at 20% for Lite, 40% for Plus and 60% for Max. When purchases open, a $10 top-up will add 250 credits.
+- Data: nodes keep no request log. Tenvor temporarily stores requests and results for processing, quality checks and recovery. The node operator can read your prompt, so keep sensitive data out. Retention periods: https://www.tenvor.io/legal/privacy
+- Run a node: by invitation on Windows 11 or Linux. Small models start at 6 GB NVIDIA VRAM and 10 GB free disk, depending on the pack. Fast chat needs about 35 GB free disk. https://www.tenvor.io/operators
+- Contact: support@tenvor.io. Security reports: security@tenvor.io.

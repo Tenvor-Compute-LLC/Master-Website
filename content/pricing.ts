@@ -45,7 +45,7 @@ export const payg: Plan[] = [
     cta: "Start free", href: consoleHref,
   },
   {
-    name: "Pay per token", tag: "Gen 78 pricing", sub: "Purchases unavailable", amount: "$0.06", per: " / 1M in", hot: true,
+    name: "Pay per token", tag: "Tenvor 4.0 pricing", sub: "Purchases unavailable", amount: "$0.06", per: " / 1M in", hot: true,
     blurb: "Fast Standard costs $0.03 per million cached input tokens and $0.36 per million output tokens. The minimum is $0.000134 per billable request.",
     features: ["$10 top-up for 250 credits when available", "Tenvor Fast, 128K context", "OpenAI-compatible API", "Itemised receipts", "Web search about $0.007", "Work sandbox $0.000046 a second"],
     cta: "Get API key", href: consoleHref,
