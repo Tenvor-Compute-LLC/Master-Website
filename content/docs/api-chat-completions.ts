@@ -55,8 +55,8 @@ const page: DocPage = {
     "label": "JetBrains"
   },
   "next": {
-    "href": "/docs/models-and-limits",
-    "label": "Models and limits"
+    "href": "/docs/api/embeddings",
+    "label": "Embeddings"
   }
 };
 export default page;

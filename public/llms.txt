@@ -6,12 +6,14 @@
 - OpenAI SDK base URL `https://orchestrator.tenvor.io/v1`. Send direct requests to `POST /v1/chat/completions`. Generate one `Idempotency-Key` per new request and reuse it on retry.
 - Tenvor Fast (`tenvor-fast`) supports tools, reasoning and streaming. Chat Completions shares 128K (131,072 tokens) between input and output. At most 131,071 input tokens with reasoning off, and up to 65,536 output tokens within that window.
 - Tenvor Fast Cyber (`tenvor-fast-cyber`) is a defensive-security fine-tune of Fast with the same 128K context. Invite-only preview.
-- Gen 78 utility models use these public request IDs and POST routes.
-  - Embed `tenvor-embed` → `/v1/embeddings`
-  - Rerank `tenvor-rerank` → `/v1/rerank`
-  - Guard `tenvor-guard-flash` (0.6B), `tenvor-guard` (4B) → `/v1/moderations`
-  - Classify `tenvor-classify-flash` (2B), `tenvor-classify` (4B) → `/v1/classifications`
-  - Voice `tenvor-voice` (Kokoro text-to-speech) → `/v1/audio/speech`
+- `GET /v1/models` lists chat models only. [GET /api/catalog/utility](https://orchestrator.tenvor.io/api/catalog/utility) lists small models, prices and voices without a key.
+- Small models have a $0.000002 minimum per billable request. Use these public IDs and POST routes.
+  - Embed `tenvor-embed` → `/v1/embeddings` · $0.01 per 1M tokens
+  - Rerank `tenvor-rerank` → `/v1/rerank` · $0.11 per 1M pair tokens
+  - Guard `tenvor-guard-flash` ($0.0422 per 1M tokens), `tenvor-guard` ($0.422 per 1M tokens) → `/v1/moderations`
+  - Classify `tenvor-classify-flash` ($0.0844 per 1M tokens), `tenvor-classify` ($0.1055 per 1M tokens) → `/v1/classifications`
+  - Voice `tenvor-voice` (54 voices, English text) → `/v1/audio/speech` · $2.495 per 1M characters
+- Use `tenvor-guard-flash` and `tenvor-classify-flash`. The larger 4B variants `tenvor-guard` and `tenvor-classify` are capacity-limited. They may return `503 model_unavailable` at no charge.
 - Fast tiers are Standard, Priority and Ultrafast. Standard has a short-context decode benchmark of 50 tokens/s. Ultrafast targets 500 tokens/s when qualifying capacity is available. Priority and Ultrafast fall back to the highest available lower tier by default. With `tenvor_service_tier_fallback: "none"`, an unavailable tier returns an uncharged `429 service_tier_unavailable`.
 - Gen 78 pricing for Fast Standard is $0.06 per million input tokens, $0.03 cached and $0.36 per million output tokens. Minimum $0.000134 per billable request.
 - Failed node attempts are free. Tenvor can retry on another available node at no extra cost if the first node drops before replying.
@@ -26,6 +28,11 @@
 - [Documentation](https://www.tenvor.io/docs): from a new account to a first reply and its receipt
 - [Quickstart](https://www.tenvor.io/docs/quickstart): your first request
 - [Chat Completions API](https://www.tenvor.io/docs/api/chat-completions): request and response reference
+- [Embeddings API](https://www.tenvor.io/docs/api/embeddings)
+- [Rerank API](https://www.tenvor.io/docs/api/rerank)
+- [Moderations API](https://www.tenvor.io/docs/api/moderations)
+- [Classifications API](https://www.tenvor.io/docs/api/classifications)
+- [Text-to-speech API and voice IDs](https://www.tenvor.io/docs/api/audio-speech)
 - [Models and limits](https://www.tenvor.io/docs/models-and-limits): models, context window, limits
 - [Billing and receipts](https://www.tenvor.io/docs/billing): what you pay for each request
 - [Troubleshooting](https://www.tenvor.io/docs/troubleshooting)

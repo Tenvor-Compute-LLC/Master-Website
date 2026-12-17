@@ -20,10 +20,10 @@ export const live = {
 /** One row per capability, with Flash listed first where available. */
 export const more = [
   ["Embed", "tenvor-embed", "Embeddings", "/v1/embeddings"],
-  ["Voice", "tenvor-voice", "Kokoro text-to-speech", "/v1/audio/speech"],
+  ["Voice", "tenvor-voice", "Text-to-speech · 54 voices", "/v1/audio/speech"],
   ["Rerank", "tenvor-rerank", "Search ranking", "/v1/rerank"],
-  ["Guard", "tenvor-guard-flash", "Moderation · Flash 0.6B and 4B", "/v1/moderations", "tenvor-guard"],
-  ["Classify", "tenvor-classify-flash", "Classification · Flash 2B and 4B", "/v1/classifications", "tenvor-classify"],
+  ["Guard", "tenvor-guard-flash", "Moderation · Use Flash. The larger 4B variant is capacity-limited and may return 503 model_unavailable at no charge.", "/v1/moderations", "tenvor-guard"],
+  ["Classify", "tenvor-classify-flash", "Classification · Use Flash. The larger 4B variant is capacity-limited and may return 503 model_unavailable at no charge.", "/v1/classifications", "tenvor-classify"],
   ["Tenvor Fast Cyber", "tenvor-fast-cyber", "Invite-only preview · A defensive-security fine-tune of Fast with the same 128K context."],
 ];
 

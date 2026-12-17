@@ -22,6 +22,14 @@ export const toc: NavLink[] = [
   { href: "#alpha", label: "The alpha, in short" },
 ];
 
+const smallModelDocs = [
+  { href: "/docs/api/embeddings", title: "Embeddings", body: "Turn text into a 1,024-dimensional vector." },
+  { href: "/docs/api/rerank", title: "Rerank", body: "Rank documents by how well they match a query." },
+  { href: "/docs/api/moderations", title: "Moderations", body: "Check text for safety flags by category." },
+  { href: "/docs/api/classifications", title: "Classifications", body: "Choose the best match from your own labels." },
+  { href: "/docs/api/audio-speech", title: "Audio (text-to-speech)", body: "Turn text into speech with one of 54 voices." },
+];
+
 // The source sidebar ("Documentation"); every entry is a page on this site.
 export const guides: { group?: string; links: NavLink[] }[] = [
   { links: [{ href: "/docs", label: "Overview" }] },
@@ -33,6 +41,7 @@ export const guides: { group?: string; links: NavLink[] }[] = [
   ] },
   { group: "Reference", links: [
     { href: "/docs/api/chat-completions", label: "Chat Completions" },
+    ...smallModelDocs.map(({ href, title }) => ({ href, label: title })),
     { href: "/docs/models-and-limits", label: "Models and limits" },
     { href: "/docs/billing", label: "Billing and receipts" },
     { href: "/docs/troubleshooting", label: "Troubleshooting" },
@@ -58,7 +67,8 @@ export const how = [
 export const glance: { k: string; v: Rich }[] = [
   { k: "Base URL", v: [{ code: "https://orchestrator.tenvor.io/v1" }] },
   { k: "Chat", v: [{ code: "POST /v1/chat/completions" }] },
-  { k: "Models you can use", v: [{ code: "GET /v1/models" }] },
+  { k: "Chat models only", v: [{ code: "GET /v1/models" }] },
+  { k: "Small models and prices", v: [{ href: "https://orchestrator.tenvor.io/api/catalog/utility", text: "GET /api/catalog/utility" }, " (no key needed)"] },
   { k: "Key", v: ["Starts with ", { code: "sk-dc-" }, ". Created in the Console."] },
   { k: "Variable in our samples", v: [{ code: "TENVOR_API_KEY" }] },
   { k: "Model", v: [{ code: "tenvor-fast" }] },
@@ -68,8 +78,7 @@ export const glanceNote: Rich = ["See current prices and model limits on ", { hr
 export const works = {
   yes: [
     ["Chat completions"],
-    ["Embeddings (Gen 78)"],
-    ["Audio (text-to-speech, Gen 78)"],
+    ...smallModelDocs.map(({ href, title }) => [{ href, text: title }]),
     ["System, user and assistant messages"],
     ["Streaming"],
     ["Function tools, run by your code"],
@@ -97,6 +106,7 @@ export const integrations = {
 
 export const reference: DocCard[] = [
   { href: "/docs/api/chat-completions", title: "Chat Completions", body: "The request, the response, streaming, tools and errors." },
+  ...smallModelDocs,
   { href: "/docs/models-and-limits", title: "Models and limits", body: "The model, and where to read its live limits." },
   { href: "/docs/billing", title: "Billing and receipts", body: "Read a receipt, and what a held amount is." },
   { href: "/docs/troubleshooting", title: "Troubleshooting", body: "What each error means, and what to do next." },
